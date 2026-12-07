@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capacitación en Técnica Legislativa - HCD Posadas</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- Navbar Header -->
+    <header class="bg-gradient-to-r from-blue-900 to-indigo-800 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center">
+            <div class="flex items-center space-x-3 mb-4 sm:mb-0">
+                <div class="bg-white p-2 rounded-lg text-blue-900">
+                    <i class="fa-solid font-bold fa-scale-balanced text-3xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-extrabold tracking-tight">Escuela de Técnica Legislativa</h1>
+                    <p class="text-blue-200 text-xs font-medium">Honorable Concejo Deliberante de Posadas</p>
+                </div>
+            </div>
+            <span class="bg-blue-700/60 border border-blue-400/40 text-blue-100 text-xs font-semibold px-3 py-1.5 rounded-full flex items-center gap-2">
+                <i class="fa-solid fa-cloud text-cyan-300"></i> Desplegado en Cloud Run
+            </span>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-10 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex space-x-2 sm:space-x-8 overflow-x-auto py-2">
+                <button onclick="cambiarTab('modulos')" id="tab-modulos" class="tab-btn active px-4 py-2.5 text-sm font-bold border-b-2 border-blue-600 text-blue-600 flex items-center gap-2 whitespace-nowrap">
+                    <i class="fa-solid fa-book-open"></i> Módulos Anuales
+                </button>
+                <button onclick="cambiarTab('generador')" id="tab-generador" class="tab-btn px-4 py-2.5 text-sm font-semibold text-slate-500 hover:text-blue-600 border-b-2 border-transparent flex items-center gap-2 whitespace-nowrap">
+                    <i class="fa-solid fa-file-signature"></i> Generador de Plantillas
+                </button>
+                <button onclick="cambiarTab('validador')" id="tab-validador" class="tab-btn px-4 py-2.5 text-sm font-semibold text-slate-500 hover:text-blue-600 border-b-2 border-transparent flex items-center gap-2 whitespace-nowrap">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Validador de Redacción
+                </button>
+                <button onclick="cambiarTab('evaluacion')" id="tab-evaluacion" class="tab-btn px-4 py-2.5 text-sm font-semibold text-slate-500 hover:text-blue-600 border-b-2 border-transparent flex items-center gap-2 whitespace-nowrap">
+                    <i class="fa-solid fa-graduation-cap"></i> Examen de Certificación
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 flex-grow">
+
+        <!-- TAB 1: MODULOS EDUCATIVOS -->
+        <section id="sec-modulos" class="tab-content block space-y-6">
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+                <h2 class="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-layer-group text-blue-600"></i> Programa Permanente de Capacitación Legislativa
+                </h2>
+                <p class="text-slate-600 text-sm">
+                    Compendio de pautas técnico-formales y reglas de lenguaje claro del Honorable Concejo Deliberante de Posadas para agentes y asesores normativos.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for m in modulos %}
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between hover:shadow-md transition">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-blue-100 text-blue-800 text-xs font-bold px-2.5 py-1 rounded-full">Módulo {{ m.id }}</span>
+                            <i class="fa-solid fa-award text-slate-300"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900 mb-2">{{ m.titulo }}</h3>
+                        <p class="text-xs text-slate-500 mb-4">{{ m.descripcion }}</p>
+                        <ul class="space-y-2 mb-4">
+                            {% for p in m.puntos %}
+                            <li class="text-xs text-slate-700 flex items-start gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5 shrink-0"></i>
+                                <span>{{ p }}</span>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- TAB 2: GENERADOR DE PLANTILLAS -->
+        <section id="sec-generador" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+                <h2 class="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-file-contract text-blue-600"></i> Generador Dinámico de Estructuras Normativas
+                </h2>
+                <p class="text-slate-600 text-sm mb-4">
+                    Selecciona la tipología de proyecto para obtener la fórmula de sanción e incisos normativos conforme al Manual.
+                </p>
+
+                <div class="flex flex-wrap gap-3 mb-6">
+                    <button onclick="cargarPlantilla('ordenanza')" class="btn-tipo px-4 py-2 text-sm font-semibold bg-blue-600 text-white rounded-lg shadow-sm hover:bg-blue-700 transition">
+                        Ordenanza
+                    </button>
+                    <button onclick="cargarPlantilla('resolucion')" class="btn-tipo px-4 py-2 text-sm font-semibold bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 transition">
+                        Resolución
+                    </button>
+                    <button onclick="cargarPlantilla('declaracion')" class="btn-tipo px-4 py-2 text-sm font-semibold bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 transition">
+                        Declaración
+                    </button>
+                    <button onclick="cargarPlantilla('comunicacion')" class="btn-tipo px-4 py-2 text-sm font-semibold bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 transition">
+                        Comunicación
+                    </button>
+                </div>
+
+                <div id="box-plantilla" class="bg-slate-900 text-emerald-400 font-mono text-sm p-6 rounded-xl overflow-x-auto shadow-inner relative">
+                    <button onclick="copiarPlantilla()" class="absolute top-4 right-4 bg-slate-800 text-slate-300 hover:text-white px-3 py-1.5 rounded text-xs font-sans flex items-center gap-1 z-10">
+                        <i class="fa-regular fa-copy"></i> Copiar
+                    </button>
+                    <!-- Cambiamos <pre> por <div> para manejar HTML interno y centrar el encabezado -->
+                    <div id="code-plantilla" class="whitespace-pre-wrap leading-relaxed">Selecciona un tipo de proyecto arriba para generar la plantilla.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: VALIDADOR DE REDACCION -->
+        <section id="sec-validador" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 max-w-3xl mx-auto">
+                <h2 class="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-list-check text-blue-600"></i> Validador de Técnica Legislativa
+                </h2>
+                <p class="text-slate-600 text-sm mb-4">
+                    Pega un borrador de artículo para verificar si cumple con la sintaxis en presente indicativo, epígrafes y ausencia de abreviaturas.
+                </p>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Borrador de Artículo:</label>
+                        <textarea id="txt-articulo" rows="4" class="w-full p-3 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="Ej: ARTÍCULO 1.- Ámbito de Aplicación. Los comercios deberán tramitar la licencia en un plazo razonable..."></textarea>
+                    </div>
+                    <button onclick="validarTexto()" class="w-full bg-blue-600 text-white text-sm font-bold py-3 rounded-lg hover:bg-blue-700 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-magnifying-glass font-bold"></i> Analizar Cumplimiento Normativo
+                    </button>
+
+                    <div id="resultado-validacion" class="hidden p-4 rounded-lg text-sm border mt-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: EVALUACION Y CERTIFICACION -->
+        <section id="sec-evaluacion" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 max-w-3xl mx-auto">
+                <h2 class="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-file-circle-check text-blue-600"></i> Examen Anual de Competencias
+                </h2>
+                <p class="text-slate-600 text-sm mb-6">
+                    Responde el cuestionario oficial para validar tu dominio de las reglas técnico-legislativas del HCD Posadas.
+                </p>
+
+                <form id="form-examen" class="space-y-6">
+                    {% for p in preguntas %}
+                    <div class="border border-slate-200 p-5 rounded-lg bg-slate-50">
+                        <p class="text-sm font-bold text-slate-900 mb-3">{{ loop.index }}. {{ p.pregunta }}</p>
+                        <div class="space-y-2">
+                            {% for op in p.opciones %}
+                            <label class="flex items-center gap-3 p-2 bg-white rounded border border-slate-200 cursor-pointer hover:bg-blue-50 text-xs text-slate-700">
+                                <input type="radio" name="p_{{ p.id }}" value="{{ loop.index0 }}" class="text-blue-600 focus:ring-blue-500">
+                                <span>{{ op }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                    <button type="button" onclick="evaluarExamen()" class="w-full bg-emerald-600 text-white font-bold py-3 rounded-lg hover:bg-emerald-700 transition shadow">
+                        Enviar Evaluación
+                    </button>
+                </form>
+
+                <div id="res-examen" class="hidden mt-6 p-6 rounded-xl border text-center"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-xs mt-auto">
+        <p>© 2026 Honorable Concejo Deliberante de Posadas. Aplicación para Cloud Run.</p>
+    </footer>
+
+    <!-- JavaScript code -->
+    <script>
+        function cambiarTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-blue-600', 'text-blue-600', 'font-bold');
+                btn.classList.add('border-transparent', 'text-slate-500');
+            });
+
+            document.getElementById('sec-' + tabId).classList.remove('hidden');
+            const btnActivo = document.getElementById('tab-' + tabId);
+            btnActivo.classList.add('border-blue-600', 'text-blue-600', 'font-bold');
+            btnActivo.classList.remove('border-transparent', 'text-slate-500');
+
+            if(tabId === 'generador') cargarPlantilla('ordenanza');
+        }
+
+        async function cargarPlantilla(tipo) {
+            try {
+                const res = await fetch('/api/plantilla/' + tipo);
+                const data = await res.json();
+                
+                // 1. Guardamos el texto plano para que el botón "Copiar" funcione perfecto
+                let textoPlano = data.encabezado + "\n\n";
+                data.estructura.forEach(art => { textoPlano += art + "\n\n"; });
+                document.getElementById('code-plantilla').setAttribute('data-texto', textoPlano);
+
+                // 2. Armamos el HTML: Encabezado centrado y artículos a la izquierda
+                let html = `<div class="text-center font-bold text-emerald-300 mb-6 tracking-wide">${data.encabezado.replace(/\n/g, '<br>')}</div>`;
+                html += `<div class="text-left text-emerald-400 space-y-4">`;
+                data.estructura.forEach(art => {
+                    html += `<p>${art}</p>`;
+                });
+                html += `</div>`;
+
+                document.getElementById('code-plantilla').innerHTML = html;
+            } catch(e) {
+                console.error(e);
+            }
+        }
+
+        function copiarPlantilla() {
+            // Recuperamos el texto plano guardado anteriormente
+            const txt = document.getElementById('code-plantilla').getAttribute('data-texto');
+            if(!txt) return;
+            navigator.clipboard.writeText(txt);
+            alert('¡Plantilla copiada al portapapeles!');
+        }
+
+        async function validarTexto() {
+            const txt = document.getElementById('txt-articulo').value;
+            const box = document.getElementById('resultado-validacion');
+            box.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-amber-50', 'border-amber-200');
+
+            const res = await fetch('/api/validar_articulo', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({texto: txt})
+            });
+            const data = await res.json();
+
+            if (data.valido) {
+                box.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+                box.innerHTML = '<strong><i class="fa-solid fa-circle-check"></i> Cumple con las reglas:</strong><br>' + data.observaciones.join('<br>');
+            } else {
+                box.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-900');
+                box.innerHTML = '<strong><i class="fa-solid fa-triangle-exclamation text-amber-600"></i> Observaciones encontradas:</strong><ul class="list-disc ml-5 mt-2 space-y-1">' + data.observaciones.map(o => '<li>' + o + '</li>').join('') + '</ul>';
+            }
+        }
+
+        function evaluarExamen() {
+            const respuestas = { 'p_1': 1, 'p_2': 2, 'p_3': 1, 'p_4': 1 };
+            let correctas = 0;
+            let total = 4;
+
+            for (let id in respuestas) {
+                const checked = document.querySelector(`input[name="${id}"]:checked`);
+                if (checked && parseInt(checked.value) === respuestas[id]) {
+                    correctas++;
+                }
+            }
+
+            const score = (correctas / total) * 100;
+            const resBox = document.getElementById('res-examen');
+            resBox.classList.remove('hidden', 'bg-emerald-100', 'bg-rose-100');
+
+            if (score >= 75) {
+                resBox.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900');
+                resBox.innerHTML = `<h3 class="text-lg font-bold">¡Aprobado! Puntaje: ${score}% (${correctas}/${total})</h3><p class="text-sm mt-1">Has demostrado dominio de las pautas del Manual de Técnica Legislativa.</p>`;
+            } else {
+                resBox.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-900');
+                resBox.innerHTML = `<h3 class="text-lg font-bold">Puntaje insuficiente: ${score}% (${correctas}/${total})</h3><p class="text-sm mt-1">Te sugerimos repasar los módulos del Manual antes de reintentar.</p>`;
+            }
+        }
+    </script>
+</body>
+</html>

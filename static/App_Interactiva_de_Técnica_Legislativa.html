@@ -1,0 +1,3088 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>Manual Interactivo de Técnica Legislativa — Posadas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Charter) */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      /* Semantic */
+      --positive: #2d5a4a;
+      --positive-bg: #e8f0ec;
+      --warning: #8a5210;
+      --warning-bg: #f6ecde;
+      --error-bg: #f6e6e6;
+      --focus: #14213d;
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Fonts */
+      --font-headline: 'Libre Caslon Text', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --brass-thick: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+      --title-brass-tint: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      --title-lede-tint: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+      --navy-hover: color-mix(in srgb, var(--primary) 88%, var(--on-surface));
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.35rem + 3.2vw, 3.6rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-color: var(--outline);
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: text-decoration-thickness var(--dur-micro) var(--ease-out);
+    }
+    a:hover { text-decoration-thickness: 2px; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Charter Title Band */
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-2xl) 0 var(--space-xl);
+      border-bottom: var(--brass-thick);
+    }
+
+    .title-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--title-brass-tint);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--on-primary);
+      margin: 0 0 var(--space-md);
+      max-width: 24ch;
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline);
+    }
+
+    .title-band .lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.2rem);
+      line-height: 1.55;
+      color: var(--title-lede-tint);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg);
+    }
+
+    .title-band :focus-visible {
+      outline: 2px solid var(--on-primary);
+      outline-offset: 2px;
+    }
+
+    /* Quick-jump navigation bar */
+    .index-nav {
+      background-color: var(--surface-container-low);
+      border-bottom: var(--hairline);
+    }
+
+    .index-nav-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--primary);
+      border-bottom-color: var(--outline);
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .progress-pill strong {
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Statement Figure Row */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .figure-delta {
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: var(--tertiary);
+      font-weight: 500;
+      margin: 0;
+    }
+
+    /* Section Headings */
+    .module-section {
+      display: grid;
+      gap: var(--space-lg);
+      scroll-margin-top: var(--space-lg);
+    }
+
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 34ch;
+    }
+
+    .prose-lead {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    /* Asymmetric Split Layouts */
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .split-generator {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Leaf Panels & Tags */
+    .leaf-panel {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    .cream-panel {
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .tag-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: 1px solid var(--outline);
+      background-color: transparent;
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.1875rem 0.5rem;
+      border-radius: var(--rounded);
+      white-space: nowrap;
+    }
+
+    .tag-stamp--done {
+      border-color: var(--positive);
+      color: var(--positive);
+      background-color: var(--positive-bg);
+    }
+
+    .tag-stamp--warn {
+      border-color: var(--warning);
+      color: var(--warning);
+      background-color: var(--warning-bg);
+    }
+
+    .tag-stamp--error {
+      border-color: var(--error);
+      color: var(--error);
+      background-color: var(--error-bg);
+    }
+
+    /* Buttons (Charter square 2px) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--navy-hover);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--primary-container);
+    }
+
+    .btn-subtle {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-subtle:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-done {
+      background-color: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Stepper / 10-stage External Technique */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .stage-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: var(--space-xs);
+      min-height: 76px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .stage-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .stage-btn[aria-pressed="true"] {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: inset 0 2px 0 var(--primary);
+    }
+
+    .stage-num {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stage-btn[aria-pressed="true"] .stage-num {
+      color: var(--primary);
+    }
+
+    .stage-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* Tables (Charter style: no vertical lines, cream header band, tabular figures) */
+    .table-wrap {
+      overflow-x: auto;
+      border-top: var(--brass-rule);
+      border-bottom: var(--brass-rule);
+      background-color: var(--surface-container-low);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    thead th {
+      background-color: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline);
+    }
+
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Switcher buttons (Tipologías, Dictamen, Sub-views) */
+    .segment-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .segment-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .segment-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .segment-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Specimen / Legal document sheet */
+    .doc-sheet {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-top: var(--brass-thick);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      font-family: var(--font-headline);
+      font-size: 0.96875rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+
+    .doc-sheet-header {
+      text-align: center;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.45;
+      margin-bottom: var(--space-lg);
+    }
+
+    .doc-sheet-firstline {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .doc-article-prefix {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .doc-epigraph {
+      font-weight: 700;
+    }
+
+    .doc-section-title {
+      font-weight: 700;
+      margin: var(--space-md) 0 var(--space-xs);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--primary);
+    }
+
+    .doc-seals {
+      margin-top: var(--space-xl);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .seal-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      text-align: center;
+      margin-top: var(--space-md);
+    }
+
+    .seal-box {
+      border-top: 1px solid var(--on-surface-variant);
+      padding-top: var(--space-xs);
+    }
+
+    /* Lab / Transformation Cards */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .lab-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .quote-box {
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--outline);
+      background-color: var(--background);
+      font-size: 0.9375rem;
+    }
+
+    .quote-box--bad {
+      border-left-color: var(--error);
+      background-color: var(--error-bg);
+    }
+
+    .quote-box--good {
+      border-left-color: var(--positive);
+      background-color: var(--positive-bg);
+    }
+
+    /* Form Controls (always visible label above input) */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    label.field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+
+    .field-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.5625rem 0.75rem;
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      min-height: 44px;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+
+    select {
+      padding-right: 2rem;
+    }
+
+    textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      border-color: var(--primary);
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    /* Checkboxes */
+    .check-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin: 2px 0 0;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Dynamic Article Editor */
+    .article-editor-item {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .article-editor-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Rule Auditor */
+    .audit-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .audit-item {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      border-left: 3px solid var(--outline);
+      background-color: var(--surface-container-low);
+    }
+
+    .audit-item--ok {
+      border-left-color: var(--positive);
+      background-color: var(--positive-bg);
+      color: var(--on-surface);
+    }
+
+    .audit-item--warn {
+      border-left-color: var(--warning);
+      background-color: var(--warning-bg);
+      color: var(--on-surface);
+    }
+
+    /* Diagnostic Quiz */
+    .quiz-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      text-align: left;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      border-color: var(--primary);
+    }
+
+    .quiz-option--correct {
+      background-color: var(--positive-bg);
+      border-color: var(--positive);
+    }
+
+    .quiz-option--wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error);
+    }
+
+    .quiz-letter {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      color: var(--primary);
+      min-width: 1.5rem;
+      padding-top: 0.1rem;
+    }
+
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--outline);
+      background-color: var(--surface-container-low);
+      font-size: 0.9375rem;
+    }
+
+    .quiz-feedback--ok {
+      border-left-color: var(--positive);
+      background-color: var(--positive-bg);
+    }
+
+    .quiz-feedback--bad {
+      border-left-color: var(--error);
+      background-color: var(--error-bg);
+    }
+
+    .domain-bar-track {
+      height: 8px;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+
+    .domain-bar-fill {
+      height: 100%;
+      background-color: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Collapsible details */
+    details.inline-note {
+      border: var(--hairline);
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    details.inline-note summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--primary);
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .inline-status {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--positive);
+      min-height: 1.25rem;
+    }
+
+    /* Footer */
+    footer.source-footer {
+      border-top: var(--brass-rule);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .split-asymmetric,
+      .split-generator,
+      .quiz-shell {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-lg) var(--space-md);
+        gap: var(--space-xl);
+      }
+      .title-band {
+        padding: var(--space-xl) 0 var(--space-lg);
+      }
+      .doc-sheet {
+        padding: var(--space-md);
+      }
+      .seal-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Banda institucional de apertura (Charter Navy Title Band) -->
+  <header class="title-band">
+    <div class="container">
+      <p class="title-kicker">Técnica Legislativa Municipal · Posadas, Misiones</p>
+      <h1>Manual Interactivo de Técnica Legislativa</h1>
+      <p class="lede">
+        Guía de estudio y taller práctico para la redacción de proyectos de Ordenanza, Resolución, Declaración, Comunicación y Dictámenes de Comisión, estructurada conforme al Manual de Técnica Legislativa del Honorable Concejo Deliberante de Posadas (2024).
+      </p>
+      <div class="btn-row">
+        <a href="#generador" class="btn btn-primary" style="border-color: var(--outline);">Abrir generador de plantillas</a>
+        <a href="#evaluacion" class="btn btn-secondary" style="color: var(--on-primary); border-color: var(--outline);">Ir al test diagnóstico</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Barra de navegación rápida y progreso -->
+  <nav class="index-nav" aria-label="Índice de secciones">
+    <div class="index-nav-inner">
+      <ul class="nav-links">
+        <li><a href="#modulo-1">01 · Técnica Externa e Interna</a></li>
+        <li><a href="#modulo-2">02 · Tipologías y Articulado</a></li>
+        <li><a href="#modulo-3">03 · Lógica y Redacción</a></li>
+        <li><a href="#generador">04 · Generador de Plantillas</a></li>
+        <li><a href="#evaluacion">05 · Test Práctico</a></li>
+      </ul>
+      <div class="progress-pill" id="global-progress-pill" aria-live="polite">
+        <span>Módulos: <strong id="pill-modules">0/3</strong></span>
+        <span aria-hidden="true">·</span>
+        <span>Evaluación: <strong id="pill-score">Pendiente</strong></span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-grid">
+
+    <!-- Cifras rectoras del Manual -->
+    <section aria-label="Pilares de la técnica legislativa">
+      <div class="card-grid">
+        <article class="figure-card">
+          <p class="figure-label">Finalidad del acto legislativo</p>
+          <p class="figure-value">4 Criterios</p>
+          <p class="figure-delta">Vigencia, aplicabilidad, eficacia y conveniencia normativa.</p>
+        </article>
+        <article class="figure-card">
+          <p class="figure-label">Trámite parlamentario externo</p>
+          <p class="figure-value">10 Etapas</p>
+          <p class="figure-delta">Desde la formulación del proyecto hasta su promulgación y publicación.</p>
+        </article>
+        <article class="figure-card">
+          <p class="figure-label">Lógica del sistema estático</p>
+          <p class="figure-value">3 Propiedades</p>
+          <p class="figure-delta">Completitud (sin lagunas), coherencia e irreducibilidad.</p>
+        </article>
+        <article class="figure-card">
+          <p class="figure-label">Tiempo verbal normativo</p>
+          <p class="figure-value">Presente</p>
+          <p class="figure-delta">Modo indicativo obligatorio; eliminación de formas en -re, -se y -ra.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 1: TÉCNICA LEGISLATIVA EXTERNA E INTERNA                     -->
+    <!-- =================================================================== -->
+    <section id="modulo-1" class="module-section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Módulo 1 · Título I y Título III del Manual</p>
+          <h2>La técnica externa ordena el trámite en diez etapas; la interna asegura forma, contenido y lógica</h2>
+        </div>
+        <button type="button" id="btn-complete-m1" class="btn btn-secondary" onclick="toggleModuleComplete('m1')">
+          Marcar Módulo 1 como completado
+        </button>
+      </div>
+
+      <p class="prose-lead">
+        El texto escrito de un proyecto debe reflejar fielmente la solución política que el Concejal intenta dar a una necesidad comunitaria. La incorporación de la <strong>Guía de Lenguaje Claro</strong> garantiza que las normas municipales sean directas y comprensibles para toda la ciudadanía, evitando tecnicismos innecesarios y ambigüedades.
+      </p>
+
+      <!-- Explorador interactivo de las 10 etapas -->
+      <div class="leaf-panel">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div>
+            <h3>Trámite Parlamentario Municipal (Técnica Legislativa Externa)</h3>
+            <p class="field-hint">Seleccione cualquier etapa para inspeccionar el órgano interviniente y sus requisitos técnicos.</p>
+          </div>
+          <span class="tag-stamp" id="stage-counter-tag">Etapa 1 de 10</span>
+        </div>
+
+        <!-- Diagrama SVG lineal de progreso del trámite -->
+        <svg viewBox="0 0 960 56" width="100%" height="56" aria-hidden="true" style="display:block; margin-bottom:var(--space-md);">
+          <line x1="32" y1="28" x2="928" y2="28" stroke="var(--outline-variant)" stroke-width="2" />
+          <line id="svg-stage-progress" x1="32" y1="28" x2="32" y2="28" stroke="var(--outline)" stroke-width="3" />
+          <g id="svg-stage-nodes"></g>
+        </svg>
+
+        <div class="stage-grid" id="stage-buttons" role="group" aria-label="Etapas del trámite legislativo"></div>
+
+        <div class="cream-panel" id="stage-detail-panel" style="margin-top:var(--space-md);" aria-live="polite">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-sm); margin-bottom:var(--space-xs);">
+            <strong id="stage-detail-title" style="font-family:var(--font-headline); font-size:1.125rem;"></strong>
+            <span class="tag-stamp" id="stage-detail-actor"></span>
+          </div>
+          <p id="stage-detail-desc" style="margin:0 0 var(--space-sm);"></p>
+          <p id="stage-detail-rule" class="field-hint" style="margin:0;"></p>
+        </div>
+      </div>
+
+      <!-- Técnica Interna + Anatomía del Dictamen -->
+      <div class="split-asymmetric">
+        <div>
+          <h3>Dimensiones de la Técnica Legislativa Interna</h3>
+          <p class="field-hint" style="margin-bottom:var(--space-md);">
+            Comprende el análisis de la forma (estructura y redacción) y del contenido (normas jurídicas que se crean, modifican o extinguen).
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dimensión</th>
+                  <th>Objeto específico</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Formal (Estructura Externa)</strong></td>
+                  <td>Organización del contenido para lograr coherencia, claridad y orden mediante agrupamiento temático y redacción adecuada.</td>
+                </tr>
+                <tr>
+                  <td><strong>Material (Contenido)</strong></td>
+                  <td>Normas jurídicas creadas, modificadas o extinguidas; evita contradicciones, lagunas y redundancias.</td>
+                </tr>
+                <tr>
+                  <td><strong>Estructura</strong></td>
+                  <td>Conformación del proyecto y división en Artículos, Títulos, Capítulos, Secciones y Anexos.</td>
+                </tr>
+                <tr>
+                  <td><strong>Redacción</strong></td>
+                  <td>Precisión terminológica, lenguaje directo, sintaxis accesible y eliminación de redundancias.</td>
+                </tr>
+                <tr>
+                  <td><strong>Lógica Normativa</strong></td>
+                  <td>Control estático y dinámico para evitar incoherencias y vacíos legales en el ordenamiento municipal.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="leaf-panel">
+          <h3>Estructura del Dictamen de Comisión</h3>
+          <p class="field-hint" style="margin-bottom:var(--space-sm);">
+            El dictamen refleja el consenso de las fuerzas políticas en Comisión. Compare el formato ordinario y el tratamiento sobre tablas:
+          </p>
+          <div class="segment-bar" style="margin-bottom:var(--space-md);">
+            <button type="button" class="segment-btn" id="dictamen-btn-ord" aria-pressed="true" onclick="setDictamenMode('ordinario')">Dictamen Ordinario</button>
+            <button type="button" class="segment-btn" id="dictamen-btn-tablas" aria-pressed="false" onclick="setDictamenMode('tablas')">Sobre Tablas (Estado de Comisión)</button>
+          </div>
+          <div id="dictamen-preview" class="quote-box" style="margin-bottom:var(--space-md);"></div>
+          <ul style="margin:0; padding-left:1.25rem; font-size:0.875rem; color:var(--on-surface-variant); display:grid; gap:var(--space-xs);">
+            <li>Interlineado obligatorio de <strong>1,5</strong> y firma del Presidente en cada hoja.</li>
+            <li>La frase <em>«HONORABLE CONCEJO DELIBERANTE»</em> solo aparece al comienzo, en el encabezado.</li>
+            <li>Nombre de la Comisión en <strong>MAYÚSCULAS</strong>; letra, número y año del expediente en <strong>negrita</strong>.</li>
+            <li>Autor/a con mayúscula solo en inicial de nombre y apellido; <strong>prohibidas las abreviaturas</strong>.</li>
+            <li>Sellos: tres en la primera línea (Presidente, Vicepresidente, Vocal) y tres en la segunda.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 2: TIPOLOGÍAS DE PROYECTOS Y ESTRUCTURA DEL ARTICULADO        -->
+    <!-- =================================================================== -->
+    <section id="modulo-2" class="module-section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Módulo 2 · Título II, Capítulos I y II</p>
+          <h2>Cada voluntad legislativa adopta una tipología propia y una división sistemática</h2>
+        </div>
+        <button type="button" id="btn-complete-m2" class="btn btn-secondary" onclick="toggleModuleComplete('m2')">
+          Marcar Módulo 2 como completado
+        </button>
+      </div>
+
+      <!-- Comparador interactivo de tipologías -->
+      <div class="split-asymmetric">
+        <div class="leaf-panel">
+          <h3>Selector de Tipologías Legislativas</h3>
+          <p class="field-hint" style="margin-bottom:var(--space-md);">
+            Explore las diferencias de objeto, fórmula de sanción y reglas formales entre los cuatro instrumentos del Concejo.
+          </p>
+          <div class="segment-bar" style="margin-bottom:var(--space-lg);">
+            <button type="button" class="segment-btn" id="tip-btn-ordenanza" aria-pressed="true" onclick="selectTypology('ordenanza')">Ordenanza</button>
+            <button type="button" class="segment-btn" id="tip-btn-resolucion" aria-pressed="false" onclick="selectTypology('resolucion')">Resolución</button>
+            <button type="button" class="segment-btn" id="tip-btn-declaracion" aria-pressed="false" onclick="selectTypology('declaracion')">Declaración</button>
+            <button type="button" class="segment-btn" id="tip-btn-comunicacion" aria-pressed="false" onclick="selectTypology('comunicacion')">Comunicación</button>
+          </div>
+
+          <div id="typology-detail" aria-live="polite"></div>
+        </div>
+
+        <!-- Anatomía visual del encabezamiento y articulado -->
+        <div class="doc-sheet" id="typology-specimen" aria-live="polite"></div>
+      </div>
+
+      <!-- Explorador de reglas de articulado, epígrafes, divisiones y fundamentos -->
+      <div class="leaf-panel">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <h3>Reglas de Armado del Proyecto Legislativo</h3>
+          <div class="segment-bar">
+            <button type="button" class="segment-btn" id="armado-btn-tematico" aria-pressed="true" onclick="setArmadoTab('tematico')">Agrupamiento Temático</button>
+            <button type="button" class="segment-btn" id="armado-btn-articulos" aria-pressed="false" onclick="setArmadoTab('articulos')">Artículos y Epígrafes</button>
+            <button type="button" class="segment-btn" id="armado-btn-divisiones" aria-pressed="false" onclick="setArmadoTab('divisiones')">Divisiones y Anexos</button>
+            <button type="button" class="segment-btn" id="armado-btn-fundamentos" aria-pressed="false" onclick="setArmadoTab('fundamentos')">Fundamentos</button>
+          </div>
+        </div>
+        <div id="armado-content" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 3: LÓGICA NORMATIVA, REDACCIÓN Y ORTOGRAFÍA                  -->
+    <!-- =================================================================== -->
+    <section id="modulo-3" class="module-section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Módulo 3 · Título IV y Título V</p>
+          <h2>La certeza jurídica exige lógica sin lagunas, lenguaje directo y precisión verbal</h2>
+        </div>
+        <button type="button" id="btn-complete-m3" class="btn btn-secondary" onclick="toggleModuleComplete('m3')">
+          Marcar Módulo 3 como completado
+        </button>
+      </div>
+
+      <!-- Lógica Normativa: Dinámica y Estática -->
+      <div class="split-asymmetric">
+        <div>
+          <h3>Aspecto Dinámico: Cambios en el Sistema Jurídico</h3>
+          <p class="field-hint" style="margin-bottom:var(--space-md);">
+            Toda incorporación, eliminación o modificación repercute sobre las normas derivadas y su reglamentación vigente.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Operación</th>
+                  <th>Alcance</th>
+                  <th>Regla técnica del Manual</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Abrogación</strong></td>
+                  <td>Eliminación <em>total</em> de la norma</td>
+                  <td>Recae sobre la norma original y sus modificatorias; prevé efectos sobre la reglamentación y no deja vigentes disposiciones transitorias.</td>
+                </tr>
+                <tr>
+                  <td><strong>Derogación</strong></td>
+                  <td>Eliminación <em>parcial</em> (artículos o incisos)</td>
+                  <td>Indicar expresamente qué artículos o incisos se derogan. Evitar cláusulas globales tácitas («todas las que se opongan»).</td>
+                </tr>
+                <tr>
+                  <td><strong>Rectificación y Aclaración</strong></td>
+                  <td>Corrección material o explicación</td>
+                  <td>No alteran el contenido esencial. Las modificaciones siempre deben ser textuales y dispuestas en la misma Ordenanza.</td>
+                </tr>
+                <tr>
+                  <td><strong>Reforma o Sustitución</strong></td>
+                  <td>Cambio esencial del artículo</td>
+                  <td>Transcribir íntegramente el texto del nuevo artículo manteniendo el orden original; artículos nuevos usan <em>bis, ter, quater</em>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="leaf-panel">
+          <h3>Aspecto Estático: 3 Propiedades Lógicas</h3>
+          <div style="display:grid; gap:var(--space-md); margin-top:var(--space-sm);">
+            <div class="quote-box">
+              <strong>1. Completitud (Sin lagunas legales)</strong><br>
+              <span style="font-size:0.875rem; color:var(--on-surface-variant);">
+                El Art. 15º del Código Civil impide a los jueces dejar de juzgar por insuficiencia de la ley. Se anticipan casos genéricos mediante categorías y definiciones claras (ej. Ordenanza de Tránsito de Posadas, vigente desde 2010).
+              </span>
+            </div>
+            <div class="quote-box">
+              <strong>2. Coherencia (Sin contradicciones)</strong><br>
+              <span style="font-size:0.875rem; color:var(--on-surface-variant);">
+                Cada hipótesis o supuesto contemplado en el proyecto debe tener una única solución normativa compatible con el resto del texto.
+              </span>
+            </div>
+            <div class="quote-box">
+              <strong>3. Irreducibilidad (Sin redundancias)</strong><br>
+              <span style="font-size:0.875rem; color:var(--on-surface-variant);">
+                Evitar que dos normas prescriban la misma solución y abandonar el casuismo exagerado en favor de reglas generales claras.
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Laboratorio de Redacción y Lenguaje Claro -->
+      <div class="leaf-panel">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div>
+            <h3>Laboratorio de Redacción: Antes y Después</h3>
+            <p class="field-hint">Filtre por categoría y compare la redacción defectuosa con la corrección prescripta por el Manual.</p>
+          </div>
+          <div class="segment-bar" id="lab-filters">
+            <button type="button" class="segment-btn" aria-pressed="true" onclick="filterLab('todos', this)">Todos (8)</button>
+            <button type="button" class="segment-btn" aria-pressed="false" onclick="filterLab('verbos', this)">Formas Verbales</button>
+            <button type="button" class="segment-btn" aria-pressed="false" onclick="filterLab('precision', this)">Precisión</button>
+            <button type="button" class="segment-btn" aria-pressed="false" onclick="filterLab('directo', this)">Lenguaje Directo</button>
+            <button type="button" class="segment-btn" aria-pressed="false" onclick="filterLab('ortografia', this)">Ortografía y Pronombres</button>
+          </div>
+        </div>
+
+        <div class="lab-grid" id="lab-cards-container"></div>
+      </div>
+
+      <details class="inline-note">
+        <summary>
+          <span>Referencia rápida de Ortografía Legislativa (Siglas, Abreviaturas, Comillas, Romanos y Pronombres)</span>
+          <span class="tag-stamp">Título V · Cap. VI</span>
+        </summary>
+        <div style="padding-top:var(--space-md); display:grid; grid-template-columns:repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap:var(--space-md); font-size:0.875rem;">
+          <div>
+            <strong>Abreviaturas y Siglas</strong>
+            <p style="margin:var(--space-xs) 0 0;">Prohibido usar abreviaturas en sanciones y dictámenes. Las siglas van sin puntos; si tienen hasta seis caracteres, en mayúsculas (ej. APOS, Iprodha, UnaM, Mercosur).</p>
+          </div>
+          <div>
+            <strong>Comillas y Números Romanos</strong>
+            <p style="margin:var(--space-xs) 0 0;">Las comillas se utilizan en los fundamentos, pero no en el texto legal dispositivo. Romanos solo en siglos, soberanos, títulos/capítulos/anexos, certámenes y consejos escolares.</p>
+          </div>
+          <div>
+            <strong>Tildes y Pronombres</strong>
+            <p style="margin:var(--space-xs) 0 0;">Las mayúsculas llevan tilde (<em>ARTÍCULO, CÁMARA</em>). Evitar leísmo (<em>Lo vi</em>, no <em>Le vi</em>), loísmo (<em>No les des</em>) y dequeísmo (prueba con <em>esto/eso</em>).</p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECCIÓN 4: GENERADOR INTERACTIVO DE PLANTILLAS LEGISLATIVAS         -->
+    <!-- =================================================================== -->
+    <section id="generador" class="module-section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Taller Práctico · Herramienta Interactiva</p>
+          <h2>Generador dinámico de plantillas legislativas y auditor de técnica</h2>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-subtle" onclick="loadTemplatePreset('ordenanza_bici')">Ejemplo: Ordenanza</button>
+          <button type="button" class="btn btn-subtle" onclick="loadTemplatePreset('declaracion_auxilios')">Ejemplo: Declaración</button>
+          <button type="button" class="btn btn-subtle" onclick="loadTemplatePreset('comunicacion_dem')">Ejemplo: Comunicación</button>
+        </div>
+      </div>
+
+      <div class="split-generator">
+        <!-- Columna izquierda: Controles -->
+        <div class="leaf-panel" style="display:grid; gap:var(--space-md);">
+          <div class="field-row">
+            <div class="field-group">
+              <label for="gen-type" class="field-label">Tipología del Proyecto</label>
+              <select id="gen-type" onchange="handleTypeChange()">
+                <option value="ordenanza">Proyecto de Ordenanza</option>
+                <option value="resolucion">Proyecto de Resolución</option>
+                <option value="declaracion">Proyecto de Declaración</option>
+                <option value="comunicacion">Proyecto de Comunicación</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="gen-mode" class="field-label">Modo de Documento</label>
+              <select id="gen-mode" onchange="updateGenerator()">
+                <option value="proyecto">Proyecto de Concejal</option>
+                <option value="dictamen">Dictamen de Comisión</option>
+                <option value="tablas">Dictamen Sobre Tablas</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="gen-title" class="field-label">Denominación o Tema del Proyecto</label>
+            <input type="text" id="gen-title" value="Regulación del uso de bicicletas y seguridad vial en la Ciudad" oninput="updateGenerator()">
+            <p class="field-hint">Para Ordenanzas, se recomienda un nombre corto e indicativo del objeto.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="gen-author" class="field-label">Concejal Autor/a</label>
+              <input type="text" id="gen-author" value="María Elena Gómez" oninput="updateGenerator()">
+            </div>
+            <div class="field-group">
+              <label for="gen-expte" class="field-label">Expediente HCD (Letra, N° y Año)</label>
+              <input type="text" id="gen-expte" value="142-C-2026" oninput="updateGenerator()">
+            </div>
+          </div>
+
+          <!-- Campos específicos de Dictamen -->
+          <div id="gen-dictamen-fields" style="display:none; gap:var(--space-md); border-top:var(--hairline); padding-top:var(--space-md);">
+            <div class="field-row">
+              <div class="field-group">
+                <label for="gen-commission" class="field-label">Comisión Emisora (se convertirá a MAYÚSCULAS)</label>
+                <input type="text" id="gen-commission" value="OBRAS PÚBLICAS Y URBANISMO" oninput="updateGenerator()">
+              </div>
+              <div class="field-group">
+                <label for="gen-informant" class="field-label">Miembro Informante</label>
+                <input type="text" id="gen-informant" value="Carlos Alberto Pérez" oninput="updateGenerator()">
+              </div>
+            </div>
+          </div>
+
+          <!-- Campos específicos por Tipología -->
+          <div id="gen-specific-declaracion" style="display:none; gap:var(--space-md); border-top:var(--hairline); padding-top:var(--space-md);">
+            <div class="field-row">
+              <div class="field-group">
+                <label for="gen-event-date" class="field-label">Fecha de la actividad o evento</label>
+                <input type="text" id="gen-event-date" value="18 de septiembre de 2026" oninput="updateGenerator()">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Remisión a Organismos (orden jerárquico automático del Manual)</label>
+              <div class="check-list" id="gen-org-list">
+                <label class="check-item"><input type="checkbox" value="1|Estado Nacional — Ministerio de Salud de la Nación" onchange="updateGenerator()"><span>1. Organismos del Estado Nacional (Ministerio de Salud)</span></label>
+                <label class="check-item"><input type="checkbox" value="2|Estado Provincial — Ministerio de Gobierno de Misiones" checked onchange="updateGenerator()"><span>2. Organismos del Estado Provincial (Gobierno de Misiones)</span></label>
+                <label class="check-item"><input type="checkbox" value="3|Entidades Públicas — Universidad Nacional de Misiones (UnaM)" onchange="updateGenerator()"><span>3. Entidades Públicas Nacionales y Provinciales (UnaM)</span></label>
+                <label class="check-item"><input type="checkbox" value="4|Autoridades Municipales — Departamento Ejecutivo Municipal de Posadas" checked onchange="updateGenerator()"><span>4. Órganos o Autoridades Municipales (DEM Posadas)</span></label>
+                <label class="check-item"><input type="checkbox" value="5|Organismo no Gubernamental — Asociación Civil Vecinos Activos (Dirección: Av. Mitre 1420, Posadas)" onchange="updateGenerator()"><span>5. Organismos no Gubernamentales (incluye nota con dirección)</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div id="gen-specific-comunicacion" style="display:none; gap:var(--space-md); border-top:var(--hairline); padding-top:var(--space-md);">
+            <div class="field-group">
+              <label for="gen-dem-area" class="field-label">Organismo o Secretaría destinataria del DEM</label>
+              <input type="text" id="gen-dem-area" value="Dirección de Movilidad Urbana" oninput="updateGenerator()">
+            </div>
+          </div>
+
+          <div id="gen-specific-resolucion" style="display:none; gap:var(--space-md); border-top:var(--hairline); padding-top:var(--space-md);">
+            <div class="field-group">
+              <label for="gen-res-sub" class="field-label">Objeto de la Resolución</label>
+              <select id="gen-res-sub" onchange="applyResolutionPreset()">
+                <option value="solicitud">Requerimiento imperativo / aprobación de solicitud</option>
+                <option value="archivo">Remisión de expediente al archivo (solo N°, letra y año)</option>
+                <option value="interna">Medida de organización interna del HCD</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Editor dinámico de artículos -->
+          <div style="border-top:var(--hairline); padding-top:var(--space-md); display:grid; gap:var(--space-sm);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <div>
+                <span class="field-label" style="display:block;">Articulado Dinámico</span>
+                <span class="field-hint">Cada artículo inicia con <strong>ARTÍCULO N.-</strong> y cierra con <strong>.-</strong></span>
+              </div>
+              <button type="button" class="btn btn-secondary" onclick="addArticle()">+ Agregar artículo</button>
+            </div>
+            <div id="gen-articles-list" style="display:grid; gap:var(--space-sm);"></div>
+          </div>
+
+          <!-- Fundamentos & Anexo -->
+          <div style="border-top:var(--hairline); padding-top:var(--space-md); display:grid; gap:var(--space-sm);">
+            <label class="check-item">
+              <input type="checkbox" id="gen-include-fundamentos" checked onchange="updateGenerator()">
+              <span>Incluir sección estructurada de <strong>Fundamentos</strong> (Exposición de Motivos)</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="gen-include-anexo" onchange="updateGenerator()">
+              <span>Incluir <strong>Anexo Único</strong> al final del proyecto</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Columna derecha: Vista previa oficial y Auditor -->
+        <div style="display:grid; gap:var(--space-lg);">
+          <div class="leaf-panel">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+              <div>
+                <h3 style="margin:0;">Auditor de Técnica Legislativa</h3>
+                <span class="field-hint">Verificación en tiempo real sobre su borrador actual</span>
+              </div>
+              <span class="tag-stamp" id="audit-summary-tag">Analizando…</span>
+            </div>
+            <ul class="audit-list" id="gen-audit-list" aria-live="polite"></ul>
+          </div>
+
+          <div>
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+              <h3 style="margin:0;">Vista Previa del Documento</h3>
+              <div class="btn-row">
+                <button type="button" class="btn btn-secondary" onclick="copyTemplateText()">Copiar texto</button>
+                <button type="button" class="btn btn-primary" onclick="downloadTemplateFile()">Descargar .txt</button>
+              </div>
+            </div>
+            <p class="inline-status" id="gen-action-status" aria-live="polite" style="margin:0 0 var(--space-sm);"></p>
+            <div class="doc-sheet" id="gen-preview-sheet"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECCIÓN 5: TEST PRÁCTICO INTERACTIVO                                -->
+    <!-- =================================================================== -->
+    <section id="evaluacion" class="module-section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Evaluación Diagnóstica · 10 Casos Prácticos</p>
+          <h2>Test de conocimientos y detección de errores de redacción legislativa</h2>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="btn-reset-quiz" class="btn btn-subtle" onclick="handleResetQuiz(this)">Reiniciar evaluación</button>
+        </div>
+      </div>
+
+      <div class="quiz-shell">
+        <div class="leaf-panel" id="quiz-question-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <span class="tag-stamp" id="quiz-progress-tag">Pregunta 1 de 10</span>
+            <span class="tag-stamp" id="quiz-domain-tag">Categoría</span>
+          </div>
+
+          <h3 id="quiz-prompt" style="margin-bottom:var(--space-md);"></h3>
+          <div id="quiz-excerpt" class="quote-box" style="display:none; margin-bottom:var(--space-md); font-family:var(--font-headline);"></div>
+
+          <div id="quiz-options" style="display:grid; gap:var(--space-sm); margin-bottom:var(--space-md);"></div>
+
+          <div id="quiz-feedback-box" style="display:none; margin-bottom:var(--space-md);" aria-live="polite"></div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <button type="button" class="btn btn-subtle" id="quiz-prev-btn" onclick="prevQuestion()">Anterior</button>
+            <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="nextQuestion()">Siguiente pregunta</button>
+          </div>
+        </div>
+
+        <aside style="display:grid; gap:var(--space-md);">
+          <div class="figure-card">
+            <p class="figure-label">Puntaje acumulado</p>
+            <p class="figure-value" id="quiz-score-value">0 / 10</p>
+            <p class="figure-delta" id="quiz-score-caption">Responda las 10 preguntas para completar el diagnóstico.</p>
+          </div>
+
+          <div class="leaf-panel">
+            <h3 style="margin-bottom:var(--space-sm);">Desempeño por eje temático</h3>
+            <div id="quiz-domain-breakdown" style="display:grid; gap:var(--space-sm);"></div>
+          </div>
+
+          <div class="cream-panel">
+            <p class="field-label" style="margin:0 0 var(--space-xs);">Mapa de respuestas</p>
+            <div id="quiz-nav-dots" style="display:flex; flex-wrap:wrap; gap:var(--space-xs);"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="source-footer">
+    <div>
+      <strong>Fuente de referencia:</strong> Elaborado a partir del <em>Manual de Técnica Legislativa del Honorable Concejo Deliberante de la Ciudad de Posadas</em> (Posadas, Misiones, Año 2024). Material educativo interactivo; no constituye un portal oficial del municipio.
+    </div>
+    <div>
+      <button type="button" class="btn btn-subtle" onclick="exportProgressReport()">Exportar resumen de estudio (.txt)</button>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ======================================================================
+       DATA DEFINITIONS (All strings use backtick template literals)
+       ====================================================================== */
+    const STAGES = [
+      {
+        num: 1,
+        title: `Formulación y redacción`,
+        actor: `Concejal autor y equipo técnico`,
+        desc: `Elaboración del proyecto legislativo aplicando las reglas de estructura, agrupamiento temático, lenguaje claro y lógica normativa para expresar fielmente la decisión política.`,
+        rule: `Regla del Manual: Debe acompañarse con los Fundamentos (Exposición de Motivos) redactados por escrito.`
+      },
+      {
+        num: 2,
+        title: `Ingreso por Mesa de Entradas`,
+        actor: `Mesa de Entradas del HCD`,
+        desc: `Presentación formal del proyecto ante el Honorable Concejo Deliberante, quedando registrado con carátula oficial de expediente (número, letra y año).`,
+        rule: `Regla del Manual: La carátula del expediente se transcribe luego en el encabezamiento del Dictamen de Comisión.`
+      },
+      {
+        num: 3,
+        title: `Remisión a Comisiones`,
+        actor: `Presidencia / Secretaría`,
+        desc: `Giro del expediente a la Comisión o Comisiones permanentes competentes según la materia del proyecto (por ejemplo, Obras Públicas y Urbanismo).`,
+        rule: `Regla del Manual: Si intervienen varias comisiones en reunión conjunta, el esquema de sellos se adapta a las participantes.`
+      },
+      {
+        num: 4,
+        title: `Estudio y análisis en Comisión`,
+        actor: `Concejales integrantes de Comisión`,
+        desc: `Revisión técnica y política del texto, análisis de coherencia con el ordenamiento vigente y construcción de consenso para emitir el Dictamen.`,
+        rule: `Regla del Manual: Si hay modificaciones o derogaciones, deben adjuntarse copias de las normas afectadas.`
+      },
+      {
+        num: 5,
+        title: `Inclusión en el Orden del Día`,
+        actor: `Secretaría Parlamentaria`,
+        desc: `Una vez dictaminado por la Comisión, el proyecto queda en condiciones de ser incorporado al Orden del Día para conocimiento de todo el cuerpo.`,
+        rule: `Regla del Manual: El Dictamen debe llevar interlineado 1,5 y la firma del Presidente de la Comisión en cada hoja.`
+      },
+      {
+        num: 6,
+        title: `Inclusión en el Plan de Labor`,
+        actor: `Comisión de Labor Parlamentaria`,
+        desc: `Selección e inclusión del dictamen dentro del Plan de Labor de la Sesión ordinaria o especial correspondiente.`,
+        rule: `Regla del Manual: Los proyectos sin dictamen previo pueden tratarse como Dictamen en Estado de Comisión (sobre tablas).`
+      },
+      {
+        num: 7,
+        title: `Consideración en el Recinto`,
+        actor: `Honorable Concejo Deliberante en Sesión`,
+        desc: `Exposición del Miembro Informante designado por la Comisión, debate legislativo y votación en general y en particular del proyecto.`,
+        rule: `Regla del Manual: Los Fundamentos orientan la interpretación cuando surge duda sobre el espíritu de la norma.`
+      },
+      {
+        num: 8,
+        title: `Sanción con número de orden`,
+        actor: `Cuerpo Deliberativo`,
+        desc: `Aprobación formal del texto normativo (Ordenanza, Resolución, Declaración o Comunicación), asignándole su número de orden correlativo.`,
+        rule: `Regla del Manual: Tras la sanción definitiva, los Fundamentos se archivan y dejan de integrar el dispositivo normativo.`
+      },
+      {
+        num: 9,
+        title: `Formalización de la sanción`,
+        actor: `Presidente del HCD y Secretario`,
+        desc: `Suscripción del instrumento sancionado mediante la firma del Presidente del Honorable Concejo Deliberante y la rúbrica del Secretario.`,
+        rule: `Regla del Manual: Prohibido incluir abreviaturas de ningún tipo en las sanciones de Cámara.`
+      },
+      {
+        num: 10,
+        title: `Promulgación y publicación`,
+        actor: `Departamento Ejecutivo Municipal (DEM)`,
+        desc: `Etapa final ejecutiva que otorga vigencia y aplicabilidad mediante la promulgación y su adecuada publicación y difusión ciudadana.`,
+        rule: `Regla del Manual: La aplicabilidad exige respetar las normas de publicación y difusión de los actos municipales.`
+      }
+    ];
+
+    const TYPOLOGIES = {
+      ordenanza: {
+        name: `Proyecto de Ordenanza`,
+        nature: `Toda proposición de carácter general y obligatorio que debe atravesar la tramitación del Reglamento Interno para su sanción.`,
+        formula: `SANCIONA CON FUERZA DE / ORDENANZA:`,
+        rules: [
+          `Encabezamiento en mayúsculas, negrita, centrado y con la primera línea subrayada.`,
+          `Se recomienda colocar una denominación corta y precisa indicativa del objeto.`,
+          `Todos los artículos deben llevar epígrafe obligatorio (nunca unos sí y otros no).`,
+          `Agrupamiento temático recomendado: Preliminares, Suplementarias, Generales, Especiales, Orgánicas y Procedimentales, Punitivas y Transitorias.`
+        ],
+        specimenHeader: [`PROYECTO DE ORDENANZA`, `EL HONORABLE CONCEJO DELIBERANTE DE LA CIUDAD DE POSADAS`, `SANCIONA CON FUERZA DE`, `ORDENANZA:`],
+        specimenArticles: [
+          { prefix: `ARTÍCULO 1.-`, epigraph: `Ámbito de Aplicación:`, body: `La presente Ordenanza se aplica a todas las actividades comerciales realizadas en el centro de la Ciudad.-` },
+          { prefix: `ARTÍCULO 2.-`, epigraph: `Definiciones:`, body: `Se entiende por actividad comercial toda operación de compra y venta de bienes o servicios.-` },
+          { prefix: `ARTÍCULO 3.-`, epigraph: `Autoridad de Aplicación:`, body: `La Dirección de Comercio Municipal ejerce la autoridad de aplicación de la presente Ordenanza.-` },
+          { prefix: `ARTÍCULO 4.-`, epigraph: `Vigencia:`, body: `La presente Ordenanza entra en vigencia a partir de su publicación.-` }
+        ]
+      },
+      resolucion: {
+        name: `Proyecto de Resolución`,
+        nature: `Proposición que tiene por objeto medidas relativas a la composición u organización interna del Honorable Concejo Deliberante, así como requerimientos con carácter imperativo.`,
+        formula: `RESUELVE:`,
+        rules: [
+          `Mantiene el formato de encabezamiento centrado en mayúsculas y negrita con primera línea subrayada.`,
+          `Cuando determine la remisión de un expediente al archivo o a sus antecedentes, se consignará únicamente su número, letra y año.`,
+          `Puede incluir un artículo específico de remisión de copias a destinatarios y archivo.`
+        ],
+        specimenHeader: [`PROYECTO DE RESOLUCIÓN`, `EL HONORABLE CONCEJO DELIBERANTE DE LA CIUDAD DE POSADAS`, `RESUELVE:`],
+        specimenArticles: [
+          { prefix: `ARTÍCULO 1.-`, epigraph: ``, body: `Aprobar la solicitud presentada respecto a la reorganización de las actas de comisión.-` },
+          { prefix: `ARTÍCULO 2.-`, epigraph: ``, body: `Remitir copia de la presente Resolución a la Secretaría Parlamentaria.-` },
+          { prefix: `ARTÍCULO 3.-`, epigraph: ``, body: `Archivar el Expediente HCD Nº 118-R-2026.-` }
+        ]
+      },
+      declaracion: {
+        name: `Proyecto de Declaración`,
+        nature: `Expresión institucional del Concejo que declara de interés municipal actividades, eventos o posturas ante organismos públicos o entidades comunitarias.`,
+        formula: `DECLARA:`,
+        rules: [
+          `Debe identificar correctamente los organismos nacionales, provinciales o municipales y a los funcionarios mencionados.`,
+          `La remisión a organismos pertinentes sigue orden estricto: 1) Estado Nacional, 2) Estado Provincial, 3) Entidades Públicas, 4) Autoridades Municipales, 5) ONG.`,
+          `Al remitir copias a Organismos no Gubernamentales, debe adjuntarse una breve nota con su dirección.`
+        ],
+        specimenHeader: [`PROYECTO DE DECLARACIÓN`, `EL HONORABLE CONCEJO DELIBERANTE DE LA CIUDAD DE POSADAS`, `DECLARA:`],
+        specimenArticles: [
+          { prefix: `ARTÍCULO 1.-`, epigraph: ``, body: `De interés Municipal las Capacitaciones en Primeros Auxilios Comunitarios que se realizan el 18 de septiembre de 2026.-` },
+          { prefix: `ARTÍCULO 2.-`, epigraph: ``, body: `Remitir copia de la presente Declaración al Ministerio de Salud Pública de la Provincia, al Departamento Ejecutivo Municipal y a la Asociación Civil Vecinos Activos (con nota de dirección).-` }
+        ]
+      },
+      comunicacion: {
+        name: `Proyecto de Comunicación`,
+        nature: `Moción dirigida a expresar un deseo, solicitud de informes o recomendación del Honorable Concejo Deliberante al Departamento Ejecutivo Municipal.`,
+        formula: `COMUNICA:`,
+        rules: [
+          `Se redacta en tono propositivo o de recomendación institucional, habitualmente con la fórmula «Que vería con agrado que el Departamento Ejecutivo Municipal...».`,
+          `Canaliza el pedido a través de la Secretaría que corresponda hacia el organismo o entidad pertinente.`,
+          `Cierra con el artículo protocolar «ARTÍCULO 2.- De forma.-».`
+        ],
+        specimenHeader: [`PROYECTO DE COMUNICACIÓN`, `EL HONORABLE CONCEJO DELIBERANTE DE LA CIUDAD DE POSADAS`, `COMUNICA:`],
+        specimenArticles: [
+          { prefix: `ARTÍCULO 1.-`, epigraph: ``, body: `Que vería con agrado que el Departamento Ejecutivo Municipal, a través de la Secretaría que corresponda, realice las gestiones pertinentes ante la Dirección de Movilidad Urbana solicitando información sobre el estado de la señalización vial.-` },
+          { prefix: `ARTÍCULO 2.-`, epigraph: ``, body: `De forma.-` }
+        ]
+      }
+    };
+
+    const ARMADO_TABS = {
+      tematico: `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bloque temático</th>
+                <th>Contenido normativo</th>
+                <th>Ejemplo típico</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1. Disposiciones Preliminares</strong></td><td>Ámbito de vigencia material, territorial y temporal; definiciones técnicas.</td><td><em>ARTÍCULO 1.- Ámbito de Aplicación</em></td></tr>
+              <tr><td><strong>2. Disposiciones Suplementarias</strong></td><td>Modificaciones necesarias para la integración en el sistema normativo vigente.</td><td>Adecuación a ordenanzas previas</td></tr>
+              <tr><td><strong>3. Disposiciones Generales</strong></td><td>Normas principales que establecen el objetivo y contenido central del proyecto.</td><td><em>ARTÍCULO 3.- Objetivo</em></td></tr>
+              <tr><td><strong>4. Disposiciones Especiales</strong></td><td>Excepciones justificadas a las disposiciones generales.</td><td><em>ARTÍCULO 5.- Excepciones</em></td></tr>
+              <tr><td><strong>5. Orgánicas y Procedimentales</strong></td><td>Designación de la autoridad de aplicación y procedimientos administrativos.</td><td><em>ARTÍCULO 6.- Autoridad de Aplicación</em></td></tr>
+              <tr><td><strong>6. Disposiciones Punitivas</strong></td><td>Establecimiento de sanciones por incumplimiento.</td><td><em>ARTÍCULO 7.- Sanciones</em></td></tr>
+              <tr><td><strong>7. Disposiciones Transitorias</strong></td><td>Reglas temporales de entrada en vigencia y transición.</td><td><em>ARTÍCULO 8.- Vigencia</em></td></tr>
+            </tbody>
+          </table>
+        </div>
+      `,
+      articulos: `
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap:var(--space-md);">
+          <div class="quote-box">
+            <strong>Numeración y formato de Artículo</strong>
+            <p style="margin:var(--space-xs) 0 0; font-size:0.875rem;">Se numeran con cifras cardinales arábigas (1, 2, 3...), en mayúsculas y subrayados hasta el punto y guion final: <u>ARTÍCULO 1.-</u> Solo la primera letra de la primera palabra va en mayúscula. Cada artículo debe contener una sola norma y ser sintácticamente autónomo.</p>
+          </div>
+          <div class="quote-box">
+            <strong>Párrafos, Incisos y Subincisos</strong>
+            <p style="margin:var(--space-xs) 0 0; font-size:0.875rem;">Los <strong>párrafos</strong> no llevan numeración. Los <strong>incisos</strong> enumeran requisitos tras dos puntos, se numeran con números, cierran con punto y coma y el último con punto final. Los <strong>subincisos</strong> se identifican con letras minúsculas.</p>
+          </div>
+          <div class="quote-box">
+            <strong>Epigrafiado obligatorio en Ordenanzas</strong>
+            <p style="margin:var(--space-xs) 0 0; font-size:0.875rem;">Rótulo breve y preciso entre el número y el texto. <strong>Todos</strong> los artículos deben llevar epígrafe; no forma parte del precepto (no omitir palabras en el texto). Si varios artículos consecutivos comparten epígrafe se usa <em>«ídem»</em>; los apartados internos van entre paréntesis.</p>
+          </div>
+        </div>
+      `,
+      divisiones: `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cantidad de divisiones</th>
+                <th>Combinación permitida por el Manual</th>
+                <th>Regla de estilo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1 división</strong></td><td>TÍTULO o CAPÍTULO</td><td>Numeración romana obligatoria (<em>CAPÍTULO I</em>).</td></tr>
+              <tr><td><strong>2 divisiones</strong></td><td>TÍTULO y CAPÍTULO &nbsp;o&nbsp; CAPÍTULO y SECCIÓN</td><td>Las secciones se colocan después de los capítulos.</td></tr>
+              <tr><td><strong>3 divisiones</strong></td><td>PARTE - TÍTULO y CAPÍTULO &nbsp;o&nbsp; TÍTULO - CAPÍTULO y SECCIÓN</td><td>Secciones con arábigo y «ª» elevada (<em>Sección 5ª</em>).</td></tr>
+              <tr><td><strong>4 divisiones</strong></td><td>PARTE - TÍTULO - CAPÍTULO y SECCIÓN &nbsp;o&nbsp; TÍTULO - CAPÍTULO - SECCIÓN y SUBSECCIÓN</td><td><strong>Evitar la preposición «de»</strong> delante del tema: <em>«Capítulo I - Ámbito de Aplicación»</em> (correcto), no <em>«De los principios»</em>.</td></tr>
+              <tr><td><strong>Anexos</strong></td><td>ANEXO I, II... o ANEXO ÚNICO</td><td>Al final de la Ordenanza para estatutos, planos, tablas o acuerdos suscriptos por el DEM.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      `,
+      fundamentos: `
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap:var(--space-md);">
+          <div class="quote-box">
+            <strong>1. Introducción</strong>
+            <p style="margin:var(--space-xs) 0 0; font-size:0.875rem;">Delimitación temática y metodológica del proyecto. Se ubican después del texto normativo y se archivan tras la sanción definitiva.</p>
+          </div>
+          <div class="quote-box">
+            <strong>2. Desarrollo (5 ejes)</strong>
+            <p style="margin:var(--space-xs) 0 0; font-size:0.875rem;">Información histórica y doctrina; motivación político-social; viabilidad científico-técnica; adecuación a la Carta Orgánica Municipal; análisis y glosa.</p>
+          </div>
+          <div class="quote-box">
+            <strong>3. Conclusión</strong>
+            <p style="margin:var(--space-xs) 0 0; font-size:0.875rem;">Síntesis conceptual que refuerza la legitimidad y el espíritu del proyecto para facilitar su interpretación.</p>
+          </div>
+          <div class="quote-box">
+            <strong>4. Cierre Protocolar</strong>
+            <p style="margin:var(--space-xs) 0 0; font-size:0.875rem;"><em>«Por todo lo expuesto, es que solicito a mis pares el acompañamiento y la posterior aprobación del presente Proyecto.»</em></p>
+          </div>
+        </div>
+      `
+    };
+
+    const LAB_ITEMS = [
+      {
+        id: `lab1`,
+        cat: `verbos`,
+        catLabel: `Formas Verbales`,
+        rule: `Presente del modo indicativo en lugar de futuro (Título V, Cap. III)`,
+        bad: `No podrán ser adjudicatarios de tierra rural quienes registren deudas...`,
+        good: `No pueden ser adjudicatarios de tierra rural quienes registran deudas...`,
+        why: `El precepto legal se formula en tiempo presente indicativo para mantener relación directa con el momento en que se lee y aplica.`
+      },
+      {
+        id: `lab2`,
+        cat: `verbos`,
+        catLabel: `Formas Verbales`,
+        rule: `Eliminación de formas verbales en -re, -se o -ra`,
+        bad: `...o cuando existiere orden de juez competente.`,
+        good: `...o cuando existe orden de juez competente.`,
+        why: `El futuro del subjuntivo arcaico (-re) se reemplaza por el presente del modo indicativo.`
+      },
+      {
+        id: `lab3`,
+        cat: `precision`,
+        catLabel: `Precisión`,
+        rule: `Eliminación de vaguedad temporal`,
+        bad: `Las solicitudes serán atendidas en un tiempo razonable.`,
+        good: `Las solicitudes serán atendidas dentro de los 15 días hábiles siguientes a su presentación.`,
+        why: `La vaguedad impide determinar los límites de aplicación de la norma; el plazo debe ser exacto y verificable.`
+      },
+      {
+        id: `lab4`,
+        cat: `precision`,
+        catLabel: `Precisión`,
+        rule: `Eliminación de ambigüedad y sinonimia innecesaria`,
+        bad: `El Concejo podrá aprobar los Proyectos que considere necesarios, conforme a este reglamento y a la normativa del Artículo 5.`,
+        good: `El Concejo aprueba los Proyectos que cumplen los criterios técnicos del Artículo 3, conforme a este reglamento.`,
+        why: `Se especifican criterios objetivos en lugar de «necesarios» y se mantiene constancia terminológica («reglamento» en todo el texto).`
+      },
+      {
+        id: `lab5`,
+        cat: `directo`,
+        catLabel: `Concisión y Lenguaje Directo`,
+        rule: `Formas activas y supresión de giros verbales`,
+        bad: `Se producirá la obligación de mantener limpios los espacios públicos por parte de los vecinos.`,
+        good: `Los vecinos mantienen limpios los espacios públicos.`,
+        why: `La norma ordena en voz activa directa; además, «establecimientos o corporaciones con el carácter de personas jurídicas» se reduce a «personas jurídicas».`
+      },
+      {
+        id: `lab6`,
+        cat: `directo`,
+        catLabel: `Lenguaje Directo`,
+        rule: `Forma refleja en lugar de pasiva y formulación positiva`,
+        bad: `Las solicitudes pueden ser presentadas por los vecinos y no tendrán efecto sino a partir de la notificación.`,
+        good: `Los vecinos pueden presentar las solicitudes y tienen efecto a partir de la notificación.`,
+        why: `El lenguaje directo prefiere la forma activa/refleja y formulaciones positivas en lugar de negaciones dobles.`
+      },
+      {
+        id: `lab7`,
+        cat: `directo`,
+        catLabel: `Lenguaje Directo`,
+        rule: `Sustitución de «que» por «si»/«cuando» y encabezamientos limpios`,
+        bad: `La asociación, cualquiera fuera su objeto, que adopte la forma... / Habrá un Registro Municipal cuando...`,
+        good: `La asociación, cualquiera sea su objeto, cuando adopte la forma... / En el Registro Municipal, los ciudadanos...`,
+        why: `Evita subordinadas intercaladas antes de los dos puntos y reemplaza «hay/habrá/tendrá» por definiciones directas.`
+      },
+      {
+        id: `lab8`,
+        cat: `ortografia`,
+        catLabel: `Ortografía y Pronombres`,
+        rule: `Prohibición de abreviaturas, leísmo y dequeísmo`,
+        bad: `Art. 4°: Le vi a la salida; estaba seguro que el nro. de exp. era correcto.`,
+        good: `ARTÍCULO 4.- Lo vi a la salida; estaba seguro de que el número de expediente era correcto.`,
+        why: `Cero abreviaturas en sanciones y dictámenes; objeto directo masculino usa «lo» (no leísmo); «seguro de esto» exige «de que».`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        domain: `Lógica Normativa`,
+        prompt: `¿Cuál es la diferencia técnica precisa entre «Abrogación» y «Derogación» según el Título IV del Manual?`,
+        excerpt: ``,
+        options: [
+          `La abrogación suspende temporalmente una Ordenanza; la derogación la reemplaza por un Decreto.`,
+          `La abrogación elimina la norma en su totalidad; la derogación se refiere a eliminaciones parciales de artículos o incisos.`,
+          `La abrogación aplica solo a Resoluciones internas y la derogación únicamente a Ordenanzas tributarias.`,
+          `Son sinónimos jurídicos y pueden utilizarse indistintamente mediante cláusulas globales tácitas.`
+        ],
+        correct: 1,
+        explanation: `Título IV, Cap. I: Cuando una norma es eliminada en su totalidad se denomina «Abrogación» (y debe recaer sobre la norma original y sus modificatorias), mientras que «Derogación» refiere a eliminaciones parciales expresas.`
+      },
+      {
+        id: `q2`,
+        domain: `Tipologías y Estructura`,
+        prompt: `En un Proyecto de Declaración que dispone remitir copias a varios destinatarios, ¿cuál es el orden jerárquico obligatorio establecido por el Manual?`,
+        excerpt: ``,
+        options: [
+          `ONG → Autoridades Municipales → Entidades Públicas → Estado Provincial → Estado Nacional.`,
+          `Autoridades Municipales → Estado Provincial → Estado Nacional → ONG (sin dirección).`,
+          `Estado Nacional → Estado Provincial → Entidades Públicas Nacionales/Provincial → Órganos Municipales → Organismos no Gubernamentales (con nota de dirección).`,
+          `Orden alfabético estricto según la sigla de cada institución destinataria.`
+        ],
+        correct: 2,
+        explanation: `Título II, Cap. I: La remisión sigue un orden descendente desde el Estado Nacional, Estado Provincial, Entidades Públicas, Órganos Municipales y finalmente ONG, adjuntando nota con su dirección.`
+      },
+      {
+        id: `q3`,
+        domain: `Redacción y Ortografía`,
+        prompt: `Identifique la colección completa de errores técnicos en el siguiente proyecto de artículo de Ordenanza:`,
+        excerpt: `ARTICULO 1º: Los vecinos podrán solicitar la habilitación en un plazo razonable cuando existiere conformidad del dcho. municipal, según "el criterio vigente".`,
+        options: [
+          `Falta la palabra «DEBE» y sobra la coma antes de «según».`,
+          `Falta tilde en ARTÍCULO; usa «º:» en lugar de «.-»; carece de epígrafe; usa futuro «podrán» en vez de presente; vaguedad («plazo razonable»); subjuntivo arcaico «existiere»; abreviatura prohibida («dcho.») y comillas en el texto legal.`,
+          `El único error es utilizar la palabra «vecinos» en lugar de «ciudadanos contribuyentes».`,
+          `Solo debe corregirse la sigla «dcho.» pasándola a mayúsculas como «DCHO.» sin puntos.`
+        ],
+        correct: 1,
+        explanation: `Reúne fallas graves de los Títulos II y V: mayúsculas llevan tilde (ARTÍCULO), formato es ARTÍCULO 1.-, epígrafe obligatorio, presente indicativo (pueden), plazo exacto, eliminar -re (existe), prohibición de abreviaturas y prohibición de comillas en el texto dispositivo.`
+      },
+      {
+        id: `q4`,
+        domain: `Trámite Externo y Dictámenes`,
+        prompt: `Durante la redacción de un Dictamen de Comisión, ¿qué regla de formato es OBLIGATORIA según el Título III?`,
+        excerpt: ``,
+        options: [
+          `Repetir la frase «HONORABLE CONCEJO DELIBERANTE» al inicio de cada párrafo expositivo.`,
+          `Usar interlineado 1,5, escribir el nombre de la Comisión en MAYÚSCULAS, la letra/número/año del expediente en negrita y que el Presidente firme cada hoja.`,
+          `Colocar los sellos en una sola fila horizontal de seis firmas al pie de la última página.`,
+          `Omitir copias de las ordenanzas modificadas para reducir el volumen del expediente.`
+        ],
+        correct: 1,
+        explanation: `Título III, Cap. I: El dictamen lleva interlineado 1,5, firma del Presidente en cada hoja, sellos dispuestos tres en primera línea y tres en segunda, Comisión en mayúsculas y expediente en negrita.`
+      },
+      {
+        id: `q5`,
+        domain: `Tipologías y Estructura`,
+        prompt: `Si una Ordenanza extensa requiere exactamente tres niveles de división interna, ¿qué jerarquía permite el Manual y cómo debe titularse cada división?`,
+        excerpt: ``,
+        options: [
+          `Libro - Título - Artículo, anteponiendo «De los...» antes de cada tema.`,
+          `PARTE - TÍTULO y CAPÍTULO (o TÍTULO - CAPÍTULO y SECCIÓN), con numeración romana y evitando la preposición «de» delante del tema.`,
+          `SECCIÓN - CAPÍTULO y TÍTULO, usando únicamente números arábigos sin denominación clasificatoria.`,
+          `SUBSECCIÓN - PARTE y ANEXO en letras minúsculas.`
+        ],
+        correct: 1,
+        explanation: `Título II, Sección 2ª: Para tres divisiones se opta por PARTE-TÍTULO-CAPÍTULO o TÍTULO-CAPÍTULO-SECCIÓN; siempre con numeración romana (salvo secciones con arábigo y «ª») y sin la preposición «de» («Capítulo I - Ámbito de Aplicación»).`
+      },
+      {
+        id: `q6`,
+        domain: `Tipologías y Estructura`,
+        prompt: `Un Concejal desea expresar un deseo o recomendación al Departamento Ejecutivo Municipal para que gestione información ante una Secretaría. ¿Qué instrumento debe presentar?`,
+        excerpt: ``,
+        options: [
+          `Proyecto de Ordenanza con Disposiciones Punitivas.`,
+          `Proyecto de Resolución con remisión al archivo.`,
+          `Proyecto de Comunicación con la fórmula «Que vería con agrado que el Departamento Ejecutivo Municipal...» y cierre «ARTÍCULO 2.- De forma.-».`,
+          `Proyecto de Declaración de Interés Municipal.`
+        ],
+        correct: 2,
+        explanation: `Título II, Cap. I: Se presenta en forma de Proyecto de Comunicación toda moción dirigida a expresar un deseo o recomendación del HCD.`
+      },
+      {
+        id: `q7`,
+        domain: `Lógica Normativa`,
+        prompt: `Al modificar una Ordenanza existente agregando un nuevo artículo entre el Artículo 5 y el Artículo 6, ¿cómo debe proceder el redactor?`,
+        excerpt: ``,
+        options: [
+          `Renumerar todos los artículos desde el 6 en adelante hasta el final de la Ordenanza.`,
+          `Asignar al nuevo artículo el número del inmediato anterior seguido de «bis», «ter», «quater», evitando alterar la numeración vigente.`,
+          `Crear una Ordenanza paralela con modificación no textual sin citar el número de la original.`,
+          `Insertarlo como un apartado entre paréntesis dentro de los Fundamentos.`
+        ],
+        correct: 1,
+        explanation: `Título IV, Cap. I (Modificaciones): Al agregar artículos se usa el número anterior seguido de «bis», «ter», «quater» para no romper citas existentes, y las modificaciones siempre deben ser textuales.`
+      },
+      {
+        id: `q8`,
+        domain: `Redacción y Ortografía`,
+        prompt: `Seleccione la frase que aplica correctamente las reglas de siglas, uso de «aun/aún» y ausencia de leísmo/dequeísmo:`,
+        excerpt: ``,
+        options: [
+          `A.P.O.S. informó que le vi al secretario, pero aún no sabemos de que presentó el informe.`,
+          `APOS informó que lo vio al secretario, aunque aún no presentó el informe ni aun sus anexos.`,
+          `I.P.R.O.D.H.A. confirmó que le vieron ingresando al recinto; estaba seguro que aprobarían el acta.`,
+          `UNAM y Mercosur no enviaron aún sus notas, por lo cuál les vi preocupados.`
+        ],
+        correct: 1,
+        explanation: `Título V, Cap. VI: Siglas sin puntos y hasta 6 caracteres en mayúscula (APOS, Iprodha, UnaM); «lo vio» evita el leísmo; «aún» (todavía) lleva tilde y «aun» (incluso) no lleva tilde; «seguro de que» exige «de».`
+      },
+      {
+        id: `q9`,
+        domain: `Trámite Externo y Dictámenes`,
+        prompt: `¿Qué sucede con los Fundamentos (Exposición de Motivos) una vez que el Proyecto recibe sanción definitiva?`,
+        excerpt: ``,
+        options: [
+          `Pasan a convertirse en el Artículo 1 de la Ordenanza sancionada.`,
+          `No forman parte del texto normativo dispositivo y se archivan tras la sanción definitiva, aunque sirven para interpretar el espíritu de la norma.`,
+          `Se eliminan del Diario de Sesiones para ahorrar espacio administrativo.`,
+          `Se transforman en un Anexo Único obligatorio firmado por el DEM.`
+        ],
+        correct: 1,
+        explanation: `Título II, Cap. II: Los fundamentos acompañan el trámite parlamentario, se publican en el Diario de Sesiones y orientan la interpretación, pero no integran el texto normativo y se archivan tras la sanción.`
+      },
+      {
+        id: `q10`,
+        domain: `Lógica Normativa`,
+        prompt: `Cuando una Ordenanza establece en su Artículo 4 una multa para la venta ambulante y en su Artículo 9 exime de toda sanción esa misma conducta sin definir excepción especial, ¿qué propiedad estática viola?`,
+        excerpt: ``,
+        options: [
+          `Completitud (produce una laguna normativa).`,
+          `Coherencia (presenta dos soluciones contradictorias para un mismo caso).`,
+          `Irreducibilidad (repite la misma solución en dos artículos).`,
+          `Vigencia externa (falta la firma del Secretario).`
+        ],
+        correct: 1,
+        explanation: `Título IV, Cap. II (Aspecto Estático): Un sistema normativo es incoherente cuando prevé dos o más soluciones diferentes y contradictorias para una misma hipótesis.`
+      }
+    ];
+
+    /* ======================================================================
+       APP STATE (Persisted via notebookAppApi)
+       ====================================================================== */
+    let appState = {
+      completedModules: { m1: false, m2: false, m3: false },
+      activeStage: 1,
+      dictamenMode: `ordinario`,
+      activeTypology: `ordenanza`,
+      armadoTab: `tematico`,
+      labFilter: `todos`,
+      quizCurrent: 0,
+      quizAnswers: {},
+      generator: {
+        type: `ordenanza`,
+        mode: `proyecto`,
+        title: `Regulación del uso de bicicletas y seguridad vial en la Ciudad`,
+        author: `María Elena Gómez`,
+        expte: `142-C-2026`,
+        commission: `OBRAS PÚBLICAS Y URBANISMO`,
+        informant: `Carlos Alberto Pérez`,
+        eventDate: `18 de septiembre de 2026`,
+        demArea: `Dirección de Movilidad Urbana`,
+        resSub: `solicitud`,
+        includeFundamentos: true,
+        includeAnexo: false,
+        orgs: [
+          `2|Estado Provincial — Ministerio de Gobierno de Misiones`,
+          `4|Autoridades Municipales — Departamento Ejecutivo Municipal de Posadas`
+        ],
+        articles: [
+          { section: `Disposiciones Preliminares`, epigraph: `Ámbito de Aplicación`, body: `La presente Ordenanza se aplica a la circulación de bicicletas y vehículos de movilidad personal en toda la Ciudad de Posadas.` },
+          { section: `Disposiciones Generales`, epigraph: `Requisitos de Seguridad`, body: `Los ciclistas circulan por la ciclovía habilitada y utilizan casco protector, luces reglamentarias y elementos reflectivos.` },
+          { section: `Disposiciones Orgánicas y Procedimentales`, epigraph: `Autoridad de Aplicación`, body: `La Dirección de Tránsito y Movilidad Urbana ejerce el control y fiscalización de la presente Ordenanza.` },
+          { section: `Disposiciones Transitorias`, epigraph: `Vigencia`, body: `La presente Ordenanza entra en vigencia a los 15 días hábiles de su publicación en el Boletín Oficial Municipal.` }
+        ]
+      }
+    };
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        /* Fallback silencioso si no hay contenedor host */
+      }
+    }
+
+    function updateGlobalProgressPill() {
+      const doneCount = Object.values(appState.completedModules).filter(Boolean).length;
+      const pillMod = document.getElementById(`pill-modules`);
+      if (pillMod) pillMod.textContent = `${doneCount}/3`;
+
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      let correctCount = 0;
+      QUIZ_QUESTIONS.forEach((q, idx) => {
+        if (appState.quizAnswers[idx] === q.correct) correctCount++;
+      });
+      const pillScore = document.getElementById(`pill-score`);
+      if (pillScore) {
+        pillScore.textContent = answeredCount > 0 ? `${correctCount}/${QUIZ_QUESTIONS.length}` : `Pendiente`;
+      }
+    }
+
+    /* ======================================================================
+       MODULE 1: 10 STAGES & DICTAMEN
+       ====================================================================== */
+    function renderStages() {
+      const btnContainer = document.getElementById(`stage-buttons`);
+      const svgNodes = document.getElementById(`svg-stage-nodes`);
+      const svgLine = document.getElementById(`svg-stage-progress`);
+      if (!btnContainer || !svgNodes || !svgLine) return;
+
+      btnContainer.innerHTML = STAGES.map(s => `
+        <button type="button" class="stage-btn" aria-pressed="${appState.activeStage === s.num}" onclick="selectStage(${s.num})">
+          <span class="stage-num">Etapa ${s.num}</span>
+          <span class="stage-title">${s.title}</span>
+        </button>
+      `).join(``);
+
+      const startX = 32;
+      const stepX = (928 - 32) / 9;
+      const activeX = startX + (appState.activeStage - 1) * stepX;
+      svgLine.setAttribute(`x2`, String(activeX));
+
+      svgNodes.innerHTML = STAGES.map((s, idx) => {
+        const cx = startX + idx * stepX;
+        const isDone = s.num <= appState.activeStage;
+        const isCurrent = s.num === appState.activeStage;
+        const fill = isCurrent ? `var(--primary)` : (isDone ? `var(--outline)` : `var(--surface-container-low)`);
+        const stroke = isDone ? `var(--primary)` : `var(--outline-variant)`;
+        const textFill = isCurrent || isDone ? `var(--on-primary)` : `var(--on-surface-variant)`;
+        return `
+          <g>
+            <circle cx="${cx}" cy="28" r="${isCurrent ? 14 : 11}" fill="${fill}" stroke="${stroke}" stroke-width="2" />
+            <text x="${cx}" y="32" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="${textFill}">${s.num}</text>
+          </g>
+        `;
+      }).join(``);
+
+      const current = STAGES.find(s => s.num === appState.activeStage) || STAGES[0];
+      const tag = document.getElementById(`stage-counter-tag`);
+      const title = document.getElementById(`stage-detail-title`);
+      const actor = document.getElementById(`stage-detail-actor`);
+      const desc = document.getElementById(`stage-detail-desc`);
+      const rule = document.getElementById(`stage-detail-rule`);
+
+      if (tag) tag.textContent = `Etapa ${current.num} de 10`;
+      if (title) title.textContent = `${current.num}. ${current.title}`;
+      if (actor) actor.textContent = current.actor;
+      if (desc) desc.textContent = current.desc;
+      if (rule) rule.textContent = current.rule;
+    }
+
+    function selectStage(num) {
+      appState.activeStage = num;
+      renderStages();
+      persistState();
+    }
+
+    function setDictamenMode(mode) {
+      appState.dictamenMode = mode;
+      const btnOrd = document.getElementById(`dictamen-btn-ord`);
+      const btnTab = document.getElementById(`dictamen-btn-tablas`);
+      const preview = document.getElementById(`dictamen-preview`);
+      if (btnOrd) btnOrd.setAttribute(`aria-pressed`, String(mode === `ordinario`));
+      if (btnTab) btnTab.setAttribute(`aria-pressed`, String(mode === `tablas`));
+      if (!preview) return;
+
+      if (mode === `ordinario`) {
+        preview.innerHTML = `
+          <div style="font-family:var(--font-headline); font-size:0.9rem;">
+            <strong>EXPTE. HCD Nº 142-C-2026.-</strong><br>
+            <strong>HONORABLE CONCEJO:</strong><br>
+            La <strong>COMISIÓN de OBRAS PÚBLICAS Y URBANISMO</strong>, ha considerado el <strong>Expediente HCD Nº 142-C-2026</strong>, Proyecto de Ordenanza presentado por la Concejal María Elena Gómez, para regular el uso de bicicletas en nuestra Ciudad.-<br>
+            Y, por las razones que dará el miembro informante de la Comisión, Concejal Carlos Alberto Pérez, le aconseja la aprobación de la siguiente: <strong>ORDENANZA...</strong>
+          </div>
+        `;
+      } else {
+        preview.innerHTML = `
+          <div style="font-family:var(--font-headline); font-size:0.9rem;">
+            <strong>EL HONORABLE CONCEJO DELIBERANTE, en Estado de Comisión</strong>, ha considerado el <strong>Expediente HCD Nº 208-D-2026</strong>, Proyecto de Declaración del Concejal Luis Ramón Silva, para declarar de interés Municipal las Capacitaciones en Primeros Auxilios.-<br>
+            Y, por las razones que dará la miembro informante de la Comisión, la Concejal Ana Sofía Ruiz, le aconseja la aprobación de la siguiente: <strong>DECLARACIÓN...</strong><br>
+            <span style="display:block; margin-top:var(--space-xs); color:var(--on-surface-variant);">Sala de sesiones, 12 de noviembre de 2026.-</span>
+          </div>
+        `;
+      }
+      persistState();
+    }
+
+    /* ======================================================================
+       MODULE 2: TYPOLOGIES & ARMADO
+       ====================================================================== */
+    function selectTypology(key) {
+      appState.activeTypology = key;
+      [`ordenanza`, `resolucion`, `declaracion`, `comunicacion`].forEach(k => {
+        const b = document.getElementById(`tip-btn-${k}`);
+        if (b) b.setAttribute(`aria-pressed`, String(k === key));
+      });
+
+      const data = TYPOLOGIES[key] || TYPOLOGIES.ordenanza;
+      const detail = document.getElementById(`typology-detail`);
+      const specimen = document.getElementById(`typology-specimen`);
+
+      if (detail) {
+        detail.innerHTML = `
+          <div style="display:grid; gap:var(--space-sm);">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <strong style="font-family:var(--font-headline); font-size:1.15rem;">${data.name}</strong>
+              <span class="tag-stamp">${data.formula}</span>
+            </div>
+            <p style="margin:0;">${data.nature}</p>
+            <p class="field-label" style="margin:var(--space-xs) 0 0;">Pautas específicas del Manual</p>
+            <ul style="margin:0; padding-left:1.25rem; display:grid; gap:var(--space-xs); font-size:0.9rem; color:var(--on-surface-variant);">
+              ${data.rules.map(r => `<li>${r}</li>`).join(``)}
+            </ul>
+          </div>
+        `;
+      }
+
+      if (specimen) {
+        const headerHtml = data.specimenHeader.map((line, i) =>
+          i === 0 ? `<div class="doc-sheet-firstline">${line}</div>` : `<div>${line}</div>`
+        ).join(``);
+
+        const articlesHtml = data.specimenArticles.map(art => `
+          <p style="margin:0 0 var(--space-sm);">
+            <span class="doc-article-prefix">${art.prefix}</span>
+            ${art.epigraph ? `<span class="doc-epigraph">${art.epigraph}</span> ` : ``}${art.body}
+          </p>
+        `).join(``);
+
+        specimen.innerHTML = `
+          <div class="doc-sheet-header">${headerHtml}</div>
+          <div>${articlesHtml}</div>
+        `;
+      }
+      persistState();
+    }
+
+    function setArmadoTab(tab) {
+      appState.armadoTab = tab;
+      [`tematico`, `articulos`, `divisiones`, `fundamentos`].forEach(t => {
+        const b = document.getElementById(`armado-btn-${t}`);
+        if (b) b.setAttribute(`aria-pressed`, String(t === tab));
+      });
+      const container = document.getElementById(`armado-content`);
+      if (container) container.innerHTML = ARMADO_TABS[tab] || ARMADO_TABS.tematico;
+      persistState();
+    }
+
+    /* ======================================================================
+       MODULE 3: WRITING LAB
+       ====================================================================== */
+    function renderLabCards() {
+      const container = document.getElementById(`lab-cards-container`);
+      if (!container) return;
+
+      const items = appState.labFilter === `todos`
+        ? LAB_ITEMS
+        : LAB_ITEMS.filter(item => item.cat === appState.labFilter);
+
+      container.innerHTML = items.map(item => `
+        <article class="lab-card">
+          <div style="display:grid; gap:var(--space-sm);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <span class="tag-stamp">${item.catLabel}</span>
+            </div>
+            <strong style="font-size:0.95rem; color:var(--on-surface);">${item.rule}</strong>
+            <div class="quote-box quote-box--bad">
+              <span class="field-label" style="display:block; color:var(--error); margin-bottom:2px;">Redacción observada</span>
+              <span>${item.bad}</span>
+            </div>
+            <div class="quote-box quote-box--good">
+              <span class="field-label" style="display:block; color:var(--positive); margin-bottom:2px;">Conforme al Manual</span>
+              <span>${item.good}</span>
+            </div>
+          </div>
+          <p style="margin:0; font-size:0.85rem; color:var(--on-surface-variant); border-top:var(--hairline); padding-top:var(--space-sm);">
+            ${item.why}
+          </p>
+        </article>
+      `).join(``);
+    }
+
+    function filterLab(cat, btn) {
+      appState.labFilter = cat;
+      const bar = document.getElementById(`lab-filters`);
+      if (bar) {
+        bar.querySelectorAll(`.segment-btn`).forEach(b => b.setAttribute(`aria-pressed`, `false`));
+      }
+      if (btn) btn.setAttribute(`aria-pressed`, `true`);
+      renderLabCards();
+      persistState();
+    }
+
+    /* ======================================================================
+       MODULE COMPLETION TOGGLES
+       ====================================================================== */
+    function syncModuleButtons() {
+      [`m1`, `m2`, `m3`].forEach((m, idx) => {
+        const btn = document.getElementById(`btn-complete-${m}`);
+        if (!btn) return;
+        const done = Boolean(appState.completedModules[m]);
+        btn.className = done ? `btn btn-done` : `btn btn-secondary`;
+        btn.textContent = done ? `Módulo ${idx + 1} completado` : `Marcar Módulo ${idx + 1} como completado`;
+      });
+      updateGlobalProgressPill();
+    }
+
+    function toggleModuleComplete(m) {
+      appState.completedModules[m] = !appState.completedModules[m];
+      syncModuleButtons();
+      persistState();
+    }
+
+    /* ======================================================================
+       SECTION 4: DYNAMIC TEMPLATE GENERATOR & REAL-TIME AUDITOR
+       ====================================================================== */
+    const SECTION_OPTIONS = [
+      `Disposiciones Preliminares`,
+      `Disposiciones Suplementarias`,
+      `Disposiciones Generales`,
+      `Disposiciones Especiales`,
+      `Disposiciones Orgánicas y Procedimentales`,
+      `Disposiciones Punitivas`,
+      `Disposiciones Transitorias`
+    ];
+
+    function syncGeneratorInputsFromState() {
+      const g = appState.generator;
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      };
+      setVal(`gen-type`, g.type);
+      setVal(`gen-mode`, g.mode);
+      setVal(`gen-title`, g.title);
+      setVal(`gen-author`, g.author);
+      setVal(`gen-expte`, g.expte);
+      setVal(`gen-commission`, g.commission);
+      setVal(`gen-informant`, g.informant);
+      setVal(`gen-event-date`, g.eventDate);
+      setVal(`gen-dem-area`, g.demArea);
+      setVal(`gen-res-sub`, g.resSub);
+
+      const fCheck = document.getElementById(`gen-include-fundamentos`);
+      if (fCheck) fCheck.checked = Boolean(g.includeFundamentos);
+      const aCheck = document.getElementById(`gen-include-anexo`);
+      if (aCheck) aCheck.checked = Boolean(g.includeAnexo);
+
+      const orgList = document.getElementById(`gen-org-list`);
+      if (orgList) {
+        orgList.querySelectorAll(`input[type="checkbox"]`).forEach(cb => {
+          cb.checked = Array.isArray(g.orgs) && g.orgs.includes(cb.value);
+        });
+      }
+    }
+
+    function toggleSpecificFields() {
+      const type = appState.generator.type;
+      const mode = appState.generator.mode;
+
+      const dictFields = document.getElementById(`gen-dictamen-fields`);
+      if (dictFields) dictFields.style.display = (mode === `dictamen` || mode === `tablas`) ? `grid` : `none`;
+
+      const decl = document.getElementById(`gen-specific-declaracion`);
+      const comu = document.getElementById(`gen-specific-comunicacion`);
+      const reso = document.getElementById(`gen-specific-resolucion`);
+      if (decl) decl.style.display = type === `declaracion` ? `grid` : `none`;
+      if (comu) comu.style.display = type === `comunicacion` ? `grid` : `none`;
+      if (reso) reso.style.display = type === `resolucion` ? `grid` : `none`;
+    }
+
+    function renderArticleEditors() {
+      const list = document.getElementById(`gen-articles-list`);
+      if (!list) return;
+      const isOrdenanza = appState.generator.type === `ordenanza`;
+
+      list.innerHTML = appState.generator.articles.map((art, idx) => `
+        <div class="article-editor-item">
+          <div class="article-editor-head">
+            <strong style="font-family:var(--font-label); font-size:0.8125rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--primary);">
+              ARTÍCULO ${idx + 1}.-
+            </strong>
+            ${appState.generator.articles.length > 1
+              ? `<button type="button" class="btn btn-subtle" style="min-height:34px; padding:0.25rem 0.6rem; font-size:0.75rem;" onclick="removeArticle(${idx})">Eliminar</button>`
+              : ``}
+          </div>
+
+          ${isOrdenanza ? `
+            <div class="field-row">
+              <div class="field-group">
+                <label for="art-sec-${idx}" class="field-label">Bloque Temático</label>
+                <select id="art-sec-${idx}" onchange="updateArticleField(${idx}, 'section', this.value)">
+                  ${SECTION_OPTIONS.map(opt => `<option value="${opt}" ${art.section === opt ? `selected` : ``}>${opt}</option>`).join(``)}
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="art-epi-${idx}" class="field-label">Epígrafe (obligatorio en Ordenanzas)</label>
+                <input type="text" id="art-epi-${idx}" value="${escapeHtml(art.epigraph)}" oninput="updateArticleField(${idx}, 'epigraph', this.value)">
+              </div>
+            </div>
+          ` : ``}
+
+          <div class="field-group">
+            <label for="art-body-${idx}" class="field-label">Texto dispositivo del Artículo</label>
+            <textarea id="art-body-${idx}" oninput="updateArticleField(${idx}, 'body', this.value)">${escapeHtml(art.body)}</textarea>
+          </div>
+        </div>
+      `).join(``);
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function updateArticleField(idx, field, val) {
+      if (!appState.generator.articles[idx]) return;
+      appState.generator.articles[idx][field] = val;
+      renderPreviewAndAudit();
+      persistState();
+    }
+
+    function addArticle() {
+      appState.generator.articles.push({
+        section: `Disposiciones Generales`,
+        epigraph: `Disposición Complementaria`,
+        body: `El Departamento Ejecutivo Municipal dispone las medidas pertinentes para el cumplimiento de la presente.`
+      });
+      renderArticleEditors();
+      renderPreviewAndAudit();
+      persistState();
+    }
+
+    function removeArticle(idx) {
+      if (appState.generator.articles.length <= 1) return;
+      appState.generator.articles.splice(idx, 1);
+      renderArticleEditors();
+      renderPreviewAndAudit();
+      persistState();
+    }
+
+    function handleTypeChange() {
+      const typeEl = document.getElementById(`gen-type`);
+      if (!typeEl) return;
+      const newType = typeEl.value;
+      appState.generator.type = newType;
+
+      if (newType === `ordenanza`) {
+        loadTemplatePreset(`ordenanza_bici`, true);
+      } else if (newType === `declaracion`) {
+        loadTemplatePreset(`declaracion_auxilios`, true);
+      } else if (newType === `comunicacion`) {
+        loadTemplatePreset(`comunicacion_dem`, true);
+      } else if (newType === `resolucion`) {
+        applyResolutionPreset();
+      }
+    }
+
+    function applyResolutionPreset() {
+      const subEl = document.getElementById(`gen-res-sub`);
+      const sub = subEl ? subEl.value : `solicitud`;
+      appState.generator.type = `resolucion`;
+      appState.generator.resSub = sub;
+
+      if (sub === `archivo`) {
+        appState.generator.title = `Remisión de expediente al archivo`;
+        appState.generator.articles = [
+          { section: `Disposiciones Generales`, epigraph: ``, body: `Remitir al archivo el Expediente HCD Nº ${appState.generator.expte || `142-C-2026`}.` },
+          { section: `Disposiciones Generales`, epigraph: ``, body: `De forma.` }
+        ];
+      } else if (sub === `interna`) {
+        appState.generator.title = `Organización de archivo digital de actas del HCD`;
+        appState.generator.articles = [
+          { section: `Disposiciones Generales`, epigraph: ``, body: `Disponer la digitalización cronológica de las actas de sesiones ordinarias del Honorable Concejo Deliberante.` },
+          { section: `Disposiciones Generales`, epigraph: ``, body: `Comunicar la presente Resolución a la Secretaría Parlamentaria.` }
+        ];
+      } else {
+        appState.generator.title = `Aprobación de solicitud administrativa`;
+        appState.generator.articles = [
+          { section: `Disposiciones Generales`, epigraph: ``, body: `Aprobar la solicitud presentada por la Comisión Vecinal del Barrio Villa Sarita respecto a la realización de jornada informativa.` },
+          { section: `Disposiciones Generales`, epigraph: ``, body: `Remitir copia de la presente Resolución a los solicitantes.` },
+          { section: `Disposiciones Generales`, epigraph: ``, body: `Archivar el expediente correspondiente.` }
+        ];
+      }
+      syncGeneratorInputsFromState();
+      toggleSpecificFields();
+      renderArticleEditors();
+      renderPreviewAndAudit();
+      persistState();
+    }
+
+    function loadTemplatePreset(presetKey, keepMode) {
+      const currentMode = keepMode ? appState.generator.mode : `proyecto`;
+      if (presetKey === `ordenanza_bici`) {
+        appState.generator = {
+          ...appState.generator,
+          type: `ordenanza`,
+          mode: currentMode,
+          title: `Regulación del uso de bicicletas y seguridad vial en la Ciudad`,
+          author: `María Elena Gómez`,
+          expte: `142-C-2026`,
+          includeFundamentos: true,
+          includeAnexo: false,
+          articles: [
+            { section: `Disposiciones Preliminares`, epigraph: `Ámbito de Aplicación`, body: `La presente Ordenanza se aplica a la circulación de bicicletas y vehículos de movilidad personal en toda la Ciudad de Posadas.` },
+            { section: `Disposiciones Generales`, epigraph: `Requisitos de Seguridad`, body: `Los ciclistas circulan por la ciclovía habilitada y utilizan casco protector, luces reglamentarias y elementos reflectivos.` },
+            { section: `Disposiciones Orgánicas y Procedimentales`, epigraph: `Autoridad de Aplicación`, body: `La Dirección de Tránsito y Movilidad Urbana ejerce el control y fiscalización de la presente Ordenanza.` },
+            { section: `Disposiciones Transitorias`, epigraph: `Vigencia`, body: `La presente Ordenanza entra en vigencia a los 15 días hábiles de su publicación en el Boletín Oficial Municipal.` }
+          ]
+        };
+      } else if (presetKey === `declaracion_auxilios`) {
+        appState.generator = {
+          ...appState.generator,
+          type: `declaracion`,
+          mode: currentMode,
+          title: `Capacitaciones en Primeros Auxilios Comunitarios`,
+          author: `Luis Ramón Silva`,
+          expte: `208-D-2026`,
+          eventDate: `18 de septiembre de 2026`,
+          orgs: [
+            `2|Estado Provincial — Ministerio de Gobierno de Misiones`,
+            `4|Autoridades Municipales — Departamento Ejecutivo Municipal de Posadas`,
+            `5|Organismo no Gubernamental — Asociación Civil Vecinos Activos (Dirección: Av. Mitre 1420, Posadas)`
+          ],
+          includeFundamentos: true,
+          includeAnexo: false,
+          articles: [
+            { section: `Disposiciones Generales`, epigraph: ``, body: `De interés Municipal la actividad Capacitaciones en Primeros Auxilios Comunitarios que se realiza el 18 de septiembre de 2026.` }
+          ]
+        };
+      } else if (presetKey === `comunicacion_dem`) {
+        appState.generator = {
+          ...appState.generator,
+          type: `comunicacion`,
+          mode: currentMode,
+          title: `Informe sobre señalización de bicisendas urbanas`,
+          author: `Ana Sofía Ruiz`,
+          expte: `315-P-2026`,
+          demArea: `Dirección de Movilidad Urbana`,
+          includeFundamentos: true,
+          includeAnexo: false,
+          articles: [
+            { section: `Disposiciones Generales`, epigraph: ``, body: `Que vería con agrado que el Departamento Ejecutivo Municipal, a través de la Secretaría que corresponda, realice las gestiones pertinentes ante la Dirección de Movilidad Urbana solicitando información sobre el cronograma de demarcación de bicisendas.` },
+            { section: `Disposiciones Generales`, epigraph: ``, body: `De forma.` }
+          ]
+        };
+      }
+      syncGeneratorInputsFromState();
+      toggleSpecificFields();
+      renderArticleEditors();
+      renderPreviewAndAudit();
+      persistState();
+    }
+
+    function updateGenerator() {
+      const g = appState.generator;
+      const getVal = id => {
+        const el = document.getElementById(id);
+        return el ? el.value : ``;
+      };
+      g.type = getVal(`gen-type`) || `ordenanza`;
+      g.mode = getVal(`gen-mode`) || `proyecto`;
+      g.title = getVal(`gen-title`);
+      g.author = getVal(`gen-author`);
+      g.expte = getVal(`gen-expte`);
+      g.commission = getVal(`gen-commission`);
+      g.informant = getVal(`gen-informant`);
+      g.eventDate = getVal(`gen-event-date`);
+      g.demArea = getVal(`gen-dem-area`);
+
+      const fCheck = document.getElementById(`gen-include-fundamentos`);
+      g.includeFundamentos = fCheck ? fCheck.checked : false;
+      const aCheck = document.getElementById(`gen-include-anexo`);
+      g.includeAnexo = aCheck ? aCheck.checked : false;
+
+      const orgList = document.getElementById(`gen-org-list`);
+      if (orgList) {
+        g.orgs = Array.from(orgList.querySelectorAll(`input[type="checkbox"]:checked`)).map(c => c.value);
+      }
+
+      toggleSpecificFields();
+      renderPreviewAndAudit();
+      persistState();
+    }
+
+    function formatAuthorCap(name) {
+      return String(name || `Concejal`)
+        .trim()
+        .split(/\s+/)
+        .map(w => w ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : ``)
+        .join(` `);
+    }
+
+    function ensureEndsWithPeriodHyphen(text) {
+      const clean = String(text || ``).trim().replace(/[.\-]+$/, ``);
+      return clean ? `${clean}.-` : `.-`;
+    }
+
+    function buildGeneratedDocumentData() {
+      const g = appState.generator;
+      const typeLabelMap = {
+        ordenanza: { proj: `PROYECTO DE ORDENANZA`, final: `ORDENANZA`, verb: `SANCIONA CON FUERZA DE` },
+        resolucion: { proj: `PROYECTO DE RESOLUCIÓN`, final: `RESOLUCIÓN`, verb: `` },
+        declaracion: { proj: `PROYECTO DE DECLARACIÓN`, final: `DECLARACIÓN`, verb: `` },
+        comunicacion: { proj: `PROYECTO DE COMUNICACIÓN`, final: `COMUNICACIÓN`, verb: `` }
+      };
+      const meta = typeLabelMap[g.type] || typeLabelMap.ordenanza;
+      const formulaWord = g.type === `ordenanza` ? `ORDENANZA:` : (g.type === `resolucion` ? `RESUELVE:` : (g.type === `declaracion` ? `DECLARA:` : `COMUNICA:`));
+
+      let articles = g.articles.map(a => ({ ...a }));
+      if (g.type === `declaracion` && Array.isArray(g.orgs) && g.orgs.length > 0) {
+        const sorted = [...g.orgs].sort((a, b) => Number(a.split(`|`)[0]) - Number(b.split(`|`)[0]));
+        const destLabels = sorted.map(item => item.split(`|`)[1]);
+        const hasOng = sorted.some(item => item.startsWith(`5|`));
+        articles.push({
+          section: `Disposiciones Generales`,
+          epigraph: ``,
+          body: `Remitir copia de la presente Declaración, en orden jerárquico, a: ${destLabels.join(`; `)}${hasOng ? ` (adjuntando nota con dirección postal para el organismo no gubernamental)` : ``}`
+        });
+      }
+
+      return { g, meta, formulaWord, articles };
+    }
+
+    function renderPreviewAndAudit() {
+      const sheet = document.getElementById(`gen-preview-sheet`);
+      const auditList = document.getElementById(`gen-audit-list`);
+      const auditTag = document.getElementById(`audit-summary-tag`);
+      if (!sheet || !auditList || !auditTag) return;
+
+      const { g, meta, formulaWord, articles } = buildGeneratedDocumentData();
+      const authorClean = formatAuthorCap(g.author);
+      const commUpper = String(g.commission || `COMISIÓN PERMANENTE`).toUpperCase();
+      const expteBold = String(g.expte || `000-H-2026`).trim();
+
+      let html = ``;
+
+      if (g.mode === `dictamen`) {
+        html += `
+          <div style="margin-bottom:var(--space-lg); font-size:0.9375rem;">
+            <p style="margin:0 0 var(--space-xs);"><strong>EXPTE. HCD Nº ${escapeHtml(expteBold)}.-</strong></p>
+            <p style="margin:0 0 var(--space-xs);"><strong>HONORABLE CONCEJO:</strong></p>
+            <p style="margin:0 0 var(--space-sm); text-indent:1.5rem;">
+              La <strong>COMISIÓN de ${escapeHtml(commUpper)}</strong>, ha considerado el <strong>Expediente HCD Nº ${escapeHtml(expteBold)}</strong>, ${escapeHtml(meta.proj)} presentado por el/la Concejal ${escapeHtml(authorClean)}, referente a ${escapeHtml(g.title)}.-
+            </p>
+            <p style="margin:0; text-indent:1.5rem;">
+              Y, por las razones que dará el/la miembro informante de la Comisión, Concejal ${escapeHtml(formatAuthorCap(g.informant))}, le aconseja la aprobación de la siguiente:
+            </p>
+          </div>
+        `;
+      } else if (g.mode === `tablas`) {
+        html += `
+          <div style="margin-bottom:var(--space-lg); font-size:0.9375rem;">
+            <p style="margin:0 0 var(--space-sm); text-indent:1.5rem;">
+              <strong>EL HONORABLE CONCEJO DELIBERANTE, en Estado de Comisión</strong>, ha considerado el <strong>Expediente HCD Nº ${escapeHtml(expteBold)}</strong>, ${escapeHtml(meta.proj)} de ${escapeHtml(authorClean)}, referente a ${escapeHtml(g.title)}.-
+            </p>
+            <p style="margin:0; text-indent:1.5rem;">
+              Y, por las razones que dará el/la miembro informante de la Comisión, Concejal ${escapeHtml(formatAuthorCap(g.informant))}, le aconseja la aprobación de la siguiente:
+            </p>
+          </div>
+        `;
+      }
+
+      const firstHeaderLine = g.mode === `proyecto` ? meta.proj : meta.final;
+      html += `
+        <div class="doc-sheet-header">
+          <div class="doc-sheet-firstline">${escapeHtml(firstHeaderLine)}</div>
+          ${g.type === `ordenanza` && g.title ? `<div style="font-size:0.875rem; font-weight:400; text-transform:none; margin:var(--space-xs) 0;">«${escapeHtml(g.title)}»</div>` : ``}
+          <div>EL HONORABLE CONCEJO DELIBERANTE DE LA CIUDAD DE POSADAS</div>
+          ${meta.verb ? `<div>${meta.verb}</div>` : ``}
+          <div>${formulaWord}</div>
+        </div>
+      `;
+
+      let lastSection = ``;
+      articles.forEach((art, idx) => {
+        if (g.type === `ordenanza` && art.section && art.section !== lastSection) {
+          html += `<div class="doc-section-title">${escapeHtml(art.section)}:</div>`;
+          lastSection = art.section;
+        }
+        const epiText = g.type === `ordenanza` && art.epigraph
+          ? `<span class="doc-epigraph">${escapeHtml(art.epigraph)}:</span> `
+          : ``;
+        html += `
+          <p style="margin:0 0 var(--space-sm); text-indent:1.25rem;">
+            <span class="doc-article-prefix">ARTÍCULO ${idx + 1}.-</span>
+            ${epiText}${escapeHtml(ensureEndsWithPeriodHyphen(art.body))}
+          </p>
+        `;
+      });
+
+      if (g.mode === `tablas`) {
+        html += `<p style="margin:var(--space-md) 0 0; font-size:0.9rem;">Sala de sesiones, Posadas, Misiones.-</p>`;
+      }
+
+      if (g.includeAnexo) {
+        html += `
+          <div style="margin-top:var(--space-lg); padding-top:var(--space-md); border-top:var(--hairline);">
+            <div style="text-align:center; font-weight:700; margin-bottom:var(--space-xs);">ANEXO ÚNICO</div>
+            <p style="margin:0; font-size:0.9rem; text-indent:1.25rem;">
+              Documentación técnica, tablas o convenio complementario integrante del proyecto sobre ${escapeHtml(g.title)}.-
+            </p>
+          </div>
+        `;
+      }
+
+      if (g.includeFundamentos && g.mode === `proyecto`) {
+        html += `
+          <div style="margin-top:var(--space-lg); padding-top:var(--space-md); border-top:var(--brass-rule); font-family:var(--font-body); font-size:0.9rem;">
+            <div style="font-family:var(--font-headline); font-weight:700; text-align:center; margin-bottom:var(--space-sm);">FUNDAMENTOS</div>
+            <p style="margin:0 0 var(--space-xs);"><strong>Introducción:</strong> El presente proyecto aborda «${escapeHtml(g.title)}» en el ámbito de la Ciudad de Posadas.</p>
+            <p style="margin:0 0 var(--space-xs);"><strong>Desarrollo:</strong> Se fundamenta en antecedentes normativos locales, motivación político-social comunitaria, viabilidad técnica de ejecución y plena adecuación a la Carta Orgánica Municipal.</p>
+            <p style="margin:0 0 var(--space-xs);"><strong>Conclusión:</strong> La medida fortalece el ordenamiento jurídico municipal con reglas claras y aplicables.</p>
+            <p style="margin:0;"><em>Por todo lo expuesto, es que solicito a mis pares el acompañamiento y la posterior aprobación del presente Proyecto.</em></p>
+          </div>
+        `;
+      }
+
+      if (g.mode === `dictamen` || g.mode === `tablas`) {
+        html += `
+          <div class="doc-seals">
+            <div>Disposición reglamentaria de sellos (interlineado 1,5 y firma del Presidente en cada hoja):</div>
+            <div class="seal-row">
+              <div class="seal-box">Presidente</div>
+              <div class="seal-box">Vicepresidente</div>
+              <div class="seal-box">Vocal</div>
+            </div>
+            <div class="seal-row">
+              <div class="seal-box">Vocal</div>
+              <div class="seal-box">Vocal</div>
+              <div class="seal-box">Vocal</div>
+            </div>
+          </div>
+        `;
+      }
+
+      sheet.innerHTML = html;
+
+      // Live Legislative Auditor
+      const findings = [];
+      const allText = articles.map(a => a.body).join(` `);
+
+      if (g.type === `ordenanza`) {
+        const missingEpi = articles.some(a => !a.epigraph || !a.epigraph.trim());
+        if (missingEpi) {
+          findings.push({ type: `warn`, msg: `Epígrafe faltante: el Manual exige que todos los artículos de una Ordenanza lleven epígrafe.` });
+        } else {
+          findings.push({ type: `ok`, msg: `Epigrafiado completo: todos los artículos incluyen su rótulo temático.` });
+        }
+      }
+
+      const abbrMatch = allText.match(/\b(art\.|arts\.|inc\.|nro\.|n°\.|etc\.|dcho\.|exp\.|expte\.|sr\.|sra\.)/gi);
+      if (abbrMatch) {
+        findings.push({ type: `warn`, msg: `Abreviaturas detectadas (${abbrMatch.join(`, `)}): el Manual prohíbe abreviaturas en sanciones y dictámenes.` });
+      } else {
+        findings.push({ type: `ok`, msg: `Sin abreviaturas prohibidas en el articulado.` });
+      }
+
+      const verbMatch = allText.match(/\b(existiere|hubiere|tuviere|fuere|hiciere|correspondiere|pudiere|podrán|deberán|serán)\b/gi);
+      if (verbMatch) {
+        findings.push({ type: `warn`, msg: `Verbos observados (${verbMatch.join(`, `)}): prefiera el tiempo presente indicativo y elimine terminaciones en -re/-se/-ra.` });
+      } else {
+        findings.push({ type: `ok`, msg: `Tiempo verbal conforme: redacción en presente del modo indicativo.` });
+      }
+
+      const vagueMatch = allText.match(/\b(plazo razonable|tiempo prudencial|a la brevedad|cuando considere necesarios)\b/gi);
+      if (vagueMatch) {
+        findings.push({ type: `warn`, msg: `Vaguedad o ambigüedad (${vagueMatch.join(`, `)}): reemplace por plazos exactos o criterios objetivos.` });
+      }
+
+      if (/["“”«»]/.test(allText)) {
+        findings.push({ type: `warn`, msg: `Comillas en el dispositivo legal: el Manual indica usar comillas en los fundamentos, pero no en el texto legal.` });
+      }
+
+      const warnCount = findings.filter(f => f.type === `warn`).length;
+      auditTag.className = warnCount === 0 ? `tag-stamp tag-stamp--done` : `tag-stamp tag-stamp--warn`;
+      auditTag.textContent = warnCount === 0 ? `Conforme al Manual` : `${warnCount} observación(es)`;
+
+      auditList.innerHTML = findings.map(f => `
+        <li class="audit-item ${f.type === `ok` ? `audit-item--ok` : `audit-item--warn`}">
+          ${escapeHtml(f.msg)}
+        </li>
+      `).join(``);
+    }
+
+    function getPlainTextFromPreview() {
+      const sheet = document.getElementById(`gen-preview-sheet`);
+      if (!sheet) return ``;
+      const raw = sheet.innerText !== undefined ? sheet.innerText : (sheet.textContent || ``);
+      return String(raw).replace(/\n{3,}/g, `\n\n`).trim();
+    }
+
+    function copyTemplateText() {
+      const text = getPlainTextFromPreview();
+      const status = document.getElementById(`gen-action-status`);
+      if (!text) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        const res = navigator.clipboard.writeText(text);
+        if (res && typeof res.then === `function`) {
+          res.then(() => {
+            if (status) status.textContent = `Texto legislativo copiado al portapapeles.`;
+          }).catch(() => {
+            if (status) status.textContent = `Utilice el botón Descargar .txt para guardar el proyecto.`;
+          });
+        } else if (status) {
+          status.textContent = `Texto legislativo copiado al portapapeles.`;
+        }
+      } else if (status) {
+        status.textContent = `Utilice el botón Descargar .txt para guardar el proyecto.`;
+      }
+    }
+
+    function downloadTemplateFile() {
+      const text = getPlainTextFromPreview();
+      const status = document.getElementById(`gen-action-status`);
+      const filename = `proyecto_${appState.generator.type}_posadas.txt`;
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: text,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+        if (status) status.textContent = `Archivo ${filename} generado para descarga.`;
+      } else if (status) {
+        status.textContent = `Descarga disponible dentro del visor de Notebook.`;
+      }
+    }
+
+    /* ======================================================================
+       SECTION 5: DIAGNOSTIC QUIZ
+       ====================================================================== */
+    function renderQuiz() {
+      const qIdx = appState.quizCurrent;
+      const q = QUIZ_QUESTIONS[qIdx] || QUIZ_QUESTIONS[0];
+      const chosen = appState.quizAnswers[qIdx];
+      const hasAnswered = chosen !== undefined;
+
+      const progTag = document.getElementById(`quiz-progress-tag`);
+      const domTag = document.getElementById(`quiz-domain-tag`);
+      const promptEl = document.getElementById(`quiz-prompt`);
+      const excerptEl = document.getElementById(`quiz-excerpt`);
+      const optionsEl = document.getElementById(`quiz-options`);
+      const fbEl = document.getElementById(`quiz-feedback-box`);
+      const prevBtn = document.getElementById(`quiz-prev-btn`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+
+      if (progTag) progTag.textContent = `Pregunta ${qIdx + 1} de ${QUIZ_QUESTIONS.length}`;
+      if (domTag) domTag.textContent = q.domain;
+      if (promptEl) promptEl.textContent = q.prompt;
+
+      if (excerptEl) {
+        if (q.excerpt) {
+          excerptEl.style.display = `block`;
+          excerptEl.textContent = q.excerpt;
+        } else {
+          excerptEl.style.display = `none`;
+        }
+      }
+
+      const letters = [`A`, `B`, `C`, `D`];
+      if (optionsEl) {
+        optionsEl.innerHTML = q.options.map((opt, idx) => {
+          let cls = `quiz-option`;
+          if (hasAnswered) {
+            if (idx === q.correct) cls += ` quiz-option--correct`;
+            else if (idx === chosen) cls += ` quiz-option--wrong`;
+          }
+          return `
+            <button type="button" class="${cls}" ${hasAnswered ? `disabled` : ``} onclick="answerQuestion(${idx})">
+              <span class="quiz-letter">${letters[idx]}</span>
+              <span>${escapeHtml(opt)}</span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      if (fbEl) {
+        if (hasAnswered) {
+          const isOk = chosen === q.correct;
+          fbEl.style.display = `block`;
+          fbEl.className = `quiz-feedback ${isOk ? `quiz-feedback--ok` : `quiz-feedback--bad`}`;
+          fbEl.innerHTML = `
+            <strong>${isOk ? `Respuesta correcta.` : `Respuesta incorrecta.`}</strong>
+            <p style="margin:var(--space-xs) 0 0;">${escapeHtml(q.explanation)}</p>
+          `;
+        } else {
+          fbEl.style.display = `none`;
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = qIdx === 0;
+      if (nextBtn) {
+        nextBtn.disabled = qIdx === QUIZ_QUESTIONS.length - 1;
+        nextBtn.textContent = qIdx === QUIZ_QUESTIONS.length - 1 ? `Última pregunta` : `Siguiente pregunta`;
+      }
+
+      renderQuizSidebar();
+    }
+
+    function renderQuizSidebar() {
+      const answeredKeys = Object.keys(appState.quizAnswers);
+      let correct = 0;
+      const domainStats = {};
+
+      QUIZ_QUESTIONS.forEach((q, idx) => {
+        if (!domainStats[q.domain]) domainStats[q.domain] = { total: 0, correct: 0 };
+        domainStats[q.domain].total++;
+        if (appState.quizAnswers[idx] !== undefined && appState.quizAnswers[idx] === q.correct) {
+          correct++;
+          domainStats[q.domain].correct++;
+        }
+      });
+
+      const scoreVal = document.getElementById(`quiz-score-value`);
+      const scoreCap = document.getElementById(`quiz-score-caption`);
+      if (scoreVal) scoreVal.textContent = `${correct} / ${QUIZ_QUESTIONS.length}`;
+      if (scoreCap) {
+        scoreCap.textContent = answeredKeys.length === QUIZ_QUESTIONS.length
+          ? `Evaluación completa: ${Math.round((correct / QUIZ_QUESTIONS.length) * 100)}% de acierto.`
+          : `${answeredKeys.length} de ${QUIZ_QUESTIONS.length} preguntas respondidas.`;
+      }
+
+      const breakdown = document.getElementById(`quiz-domain-breakdown`);
+      if (breakdown) {
+        breakdown.innerHTML = Object.entries(domainStats).map(([dom, st]) => {
+          const pct = Math.round((st.correct / st.total) * 100);
+          return `
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.8125rem;">
+                <span>${escapeHtml(dom)}</span>
+                <strong style="font-variant-numeric:tabular-nums;">${st.correct}/${st.total}</strong>
+              </div>
+              <div class="domain-bar-track">
+                <div class="domain-bar-fill" style="width:${pct}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      const dots = document.getElementById(`quiz-nav-dots`);
+      if (dots) {
+        dots.innerHTML = QUIZ_QUESTIONS.map((q, idx) => {
+          const ans = appState.quizAnswers[idx];
+          let style = `min-width:36px; min-height:36px; padding:0; font-size:0.8125rem;`;
+          let cls = `btn btn-subtle`;
+          if (ans !== undefined) {
+            cls = ans === q.correct ? `btn btn-done` : `btn btn-secondary`;
+            if (ans !== q.correct) style += ` border-color:var(--error); color:var(--error); background-color:var(--error-bg);`;
+          }
+          if (idx === appState.quizCurrent) {
+            style += ` outline:2px solid var(--primary); outline-offset:1px;`;
+          }
+          return `<button type="button" class="${cls}" style="${style}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
+        }).join(``);
+      }
+
+      updateGlobalProgressPill();
+    }
+
+    function answerQuestion(optIdx) {
+      appState.quizAnswers[appState.quizCurrent] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function prevQuestion() {
+      if (appState.quizCurrent > 0) {
+        appState.quizCurrent--;
+        renderQuiz();
+        persistState();
+      }
+    }
+
+    function nextQuestion() {
+      if (appState.quizCurrent < QUIZ_QUESTIONS.length - 1) {
+        appState.quizCurrent++;
+        renderQuiz();
+        persistState();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      appState.quizCurrent = idx;
+      renderQuiz();
+      persistState();
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar reinicio`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reiniciar evaluación`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar evaluación`;
+      appState.quizAnswers = {};
+      appState.quizCurrent = 0;
+      renderQuiz();
+      persistState();
+    }
+
+    function exportProgressReport() {
+      const doneCount = Object.values(appState.completedModules).filter(Boolean).length;
+      let correct = 0;
+      QUIZ_QUESTIONS.forEach((q, idx) => {
+        if (appState.quizAnswers[idx] === q.correct) correct++;
+      });
+      const summary = [
+        `RESUMEN DE ESTUDIO — MANUAL INTERACTIVO DE TÉCNICA LEGISLATIVA (POSADAS)`,
+        `Módulos completados: ${doneCount} de 3`,
+        `Evaluación diagnóstica: ${correct} de ${QUIZ_QUESTIONS.length} respuestas correctas`,
+        ``,
+        `BORRADOR ACTIVO EN EL GENERADOR:`,
+        getPlainTextFromPreview()
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: summary,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `resumen_tecnica_legislativa_posadas.txt`
+        });
+      }
+    }
+
+    /* ======================================================================
+       INITIALIZATION & STATE HYDRATION
+       ====================================================================== */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.completedModules) appState.completedModules = { ...appState.completedModules, ...saved.completedModules };
+            if (typeof saved.activeStage === `number`) appState.activeStage = saved.activeStage;
+            if (saved.dictamenMode) appState.dictamenMode = saved.dictamenMode;
+            if (saved.activeTypology) appState.activeTypology = saved.activeTypology;
+            if (saved.armadoTab) appState.armadoTab = saved.armadoTab;
+            if (saved.labFilter) appState.labFilter = saved.labFilter;
+            if (typeof saved.quizCurrent === `number`) appState.quizCurrent = saved.quizCurrent;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+            if (saved.generator && typeof saved.generator === `object`) {
+              appState.generator = { ...appState.generator, ...saved.generator };
+            }
+          }
+        }
+      } catch (err) {
+        /* Uso de estado inicial por defecto */
+      }
+
+      renderStages();
+      setDictamenMode(appState.dictamenMode);
+      selectTypology(appState.activeTypology);
+      setArmadoTab(appState.armadoTab);
+
+      const labBar = document.getElementById(`lab-filters`);
+      if (labBar) {
+        const filterBtns = labBar.querySelectorAll(`.segment-btn`);
+        const catOrder = [`todos`, `verbos`, `precision`, `directo`, `ortografia`];
+        filterBtns.forEach((b, i) => b.setAttribute(`aria-pressed`, String(catOrder[i] === appState.labFilter)));
+      }
+      renderLabCards();
+
+      syncGeneratorInputsFromState();
+      toggleSpecificFields();
+      renderArticleEditors();
+      renderPreviewAndAudit();
+      syncModuleButtons();
+      renderQuiz();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

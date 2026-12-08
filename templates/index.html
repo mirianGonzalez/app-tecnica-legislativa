@@ -31,7 +31,8 @@
     <!-- Navigation Tabs -->
     <nav class="bg-white border-b border-slate-200 sticky top-0 z-10 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex space-x-2 sm:space-x-8 overflow-x-auto py-2">
+            <!-- Agregamos items-center para alinear los botones y los enlaces -->
+            <div class="flex space-x-2 sm:space-x-6 overflow-x-auto py-2 items-center">
                 <button onclick="cambiarTab('modulos')" id="tab-modulos" class="tab-btn active px-4 py-2.5 text-sm font-bold border-b-2 border-blue-600 text-blue-600 flex items-center gap-2 whitespace-nowrap">
                     <i class="fa-solid fa-book-open"></i> Módulos Anuales
                 </button>
@@ -43,15 +44,15 @@
                 </button>
                 <button onclick="cambiarTab('evaluacion')" id="tab-evaluacion" class="tab-btn px-4 py-2.5 text-sm font-semibold text-slate-500 hover:text-blue-600 border-b-2 border-transparent flex items-center gap-2 whitespace-nowrap">
                     <i class="fa-solid fa-graduation-cap"></i> Examen de Certificación
+                </button>
                 
-                                <!-- Botones nuevos -->
-                <a href="/static/guia_instructores_tecnica_legislativa.pdf" target="_blank" class="px-4 py-2.5 text-sm font-bold text-rose-600 bg-rose-50 rounded-lg hover:bg-rose-100 flex items-center gap-2 whitespace-nowrap transition ml-4 border border-rose-200">
+                <!-- BOTONES NUEVOS (Fuera del botón anterior) -->
+                <a href="/static/guia_instructores_tecnica_legislativa.pdf" target="_blank" class="px-4 py-2 text-sm font-bold text-rose-600 bg-rose-50 rounded-lg hover:bg-rose-100 flex items-center gap-2 whitespace-nowrap transition border border-rose-200 ml-2">
                     <i class="fa-solid fa-file-pdf"></i> Guía Instructores
                 </a>
-                <a href="/static/App_Interactiva_de_Técnica_Legislativa.html" target="_blank" class="px-4 py-2.5 text-sm font-bold text-emerald-600 bg-emerald-50 rounded-lg hover:bg-emerald-100 flex items-center gap-2 whitespace-nowrap transition border border-emerald-200">
+                <a href="/static/App_Interactiva_de_Técnica_Legislativa.html" target="_blank" class="px-4 py-2 text-sm font-bold text-emerald-600 bg-emerald-50 rounded-lg hover:bg-emerald-100 flex items-center gap-2 whitespace-nowrap transition border border-emerald-200">
                     <i class="fa-solid fa-laptop-code"></i> App Interactiva
                 </a>
-                </button>
             </div>
         </div>
     </nav>
@@ -123,7 +124,6 @@
                     <button onclick="copiarPlantilla()" class="absolute top-4 right-4 bg-slate-800 text-slate-300 hover:text-white px-3 py-1.5 rounded text-xs font-sans flex items-center gap-1 z-10">
                         <i class="fa-regular fa-copy"></i> Copiar
                     </button>
-                    <!-- Cambiamos <pre> por <div> para manejar HTML interno y centrar el encabezado -->
                     <div id="code-plantilla" class="whitespace-pre-wrap leading-relaxed">Selecciona un tipo de proyecto arriba para generar la plantilla.</div>
                 </div>
             </div>
@@ -216,12 +216,10 @@
                 const res = await fetch('/api/plantilla/' + tipo);
                 const data = await res.json();
                 
-                // 1. Guardamos el texto plano para que el botón "Copiar" funcione perfecto
                 let textoPlano = data.encabezado + "\n\n";
                 data.estructura.forEach(art => { textoPlano += art + "\n\n"; });
                 document.getElementById('code-plantilla').setAttribute('data-texto', textoPlano);
 
-                // 2. Armamos el HTML: Encabezado centrado y artículos a la izquierda
                 let html = `<div class="text-center font-bold text-emerald-300 mb-6 tracking-wide">${data.encabezado.replace(/\n/g, '<br>')}</div>`;
                 html += `<div class="text-left text-emerald-400 space-y-4">`;
                 data.estructura.forEach(art => {
@@ -236,7 +234,6 @@
         }
 
         function copiarPlantilla() {
-            // Recuperamos el texto plano guardado anteriormente
             const txt = document.getElementById('code-plantilla').getAttribute('data-texto');
             if(!txt) return;
             navigator.clipboard.writeText(txt);
